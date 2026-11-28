@@ -1,9 +1,9 @@
-/* القانون الإداري (law138) — الضبط الإداري: الفصل الثامن: الضبط الإداري (ص173–189) — بيانات فقط */
+/* القانون الإداري (law138) — الضبط الإداري: الباب الثالث · الفصل الثاني: الضبط الإداري (ص169–185) — بيانات فقط */
 (window.LAW138 = window.LAW138 || { chapters: [] }).chapters.push({
-  id: "c8", title: "الضبط الإداري", name: "الفصل الثامن: الضبط الإداري", pages: "173–189",
+  id: "c8", title: "الضبط الإداري", name: "الباب الثالث · الفصل الثاني: الضبط الإداري", pages: "169–185",
   lessons: [
     {
-      id: "l25", title: "ماهية الضبط الإداري", pages: "173–177", minutes: 21, pending: true,
+      id: "l22", title: "ماهية الضبط الإداري", pages: "169–173", minutes: 21, pending: true,
       summary: [
       ],
       cards: [
@@ -14,7 +14,7 @@
       ]
     },
     {
-      id: "l26", title: "وظيفة الضبط الإداري", pages: "178–180", minutes: 16, pending: true,
+      id: "l23", title: "وظيفة الضبط الإداري", pages: "174–176", minutes: 16, pending: true,
       summary: [
       ],
       cards: [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      id: "l27", title: "وسائل الضبط الإداري", pages: "181–184", minutes: 18, pending: true,
+      id: "l24", title: "وسائل الضبط الإداري", pages: "177–180", minutes: 18, pending: true,
       summary: [
       ],
       cards: [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      id: "l28", title: "سلطات الضبط الإداري في المملكة", pages: "185–189", minutes: 25, pending: true,
+      id: "l25", title: "سلطات الضبط الإداري في المملكة", pages: "181–185", minutes: 25, pending: true,
       summary: [
       ],
       cards: [
