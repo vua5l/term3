@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة تصميم الإداري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+<style>
+/* اتجاه موقع القانون الإداري للنهائي (law138)، اختاره أسامة في 28 نوفمبر 2026 بعد ثلاث جولات.
+   «جرافيت عائم بصدر متصل»: الرأس والعدّ لوح جرافيتي تعلوه الخلفية الرملية بانحناءة 34px، وما تحته بطاقات بلا حدود تطفو بظلال لينة،
+   والمهام صفوف مستديرة، والتعريف لوح لين بشريط زنجفري، وأزرار الجواب كبسولات، وشريط الأقسام كبسولة جرافيتية عائمة.
+   الخط Baloo Bhaijaan 2، ونص الكتاب Noto Naskh Arabic. الخلفية الفاتحة رملية أقل بياضاً لراحة العين، ولها وضع ليلي جرافيتي.
+   للباني: المتغيرات بأسماء متغيرات law135 نفسها، فتُنقل قيم .g و.dir-gx (ونسختهما .night) إلى :root في style.css المنسوخ، وقواعد .g و.dir-gx إلى مكوّناته. */
+:root{color-scheme:light dark;--pg:light-dark(#DAD8D3,#0C0C0D);--pink:light-dark(#1C1B1A,#EDEBE7);--psec:light-dark(#5E5C58,#A3A09B);--pline:light-dark(#C5C2BC,#2A2A2C);--pcard:light-dark(#E9E7E3,#18181A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--pg);color:var(--pink);font:15px/1.6 "Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.head{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 4px}
+.head h1{font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:800;text-wrap:balance}
+.head p{color:var(--psec);font-size:14px;margin-top:6px;max-width:62ch}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1240px;margin:14px auto 0;padding:0 max(5vw,16px)}
+.jump{font-size:13.5px;font-weight:600;padding:8px 14px;min-height:40px;border-radius:99px;border:1px solid var(--pline);background:var(--pcard);white-space:nowrap}
+.jump.on{background:var(--pink);color:var(--pg);border-color:var(--pink)}
+.arrows{margin-inline-start:auto;display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--pline);background:var(--pcard);display:grid;place-items:center}
+.arrows svg{width:20px;height:20px}
+.sc{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px max(5vw,16px) 34px;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.slot{flex:none;width:min(380px,88vw);scroll-snap-align:center;display:grid;gap:14px;align-content:start}
+.about h2{font-size:17px;font-weight:800}
+.about p{font-size:13.5px;color:var(--psec);margin-top:2px}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 30px;font-size:12.5px;color:var(--psec)}
+
+/* ===== مكوّنات الموقع (مشتركة) ===== */
+.ph{--ok:#2E7A57;--ok-bg:#DCEBE1;--bad:#B23F33;--book:"Noto Naskh Arabic","Geeza Pro",serif;
+  background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.6;border-radius:34px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 26px 50px -30px rgba(0,0,0,.45);transition:background-color .3s,color .3s}
+.ph.night{--ok:#7FCBA3;--ok-bg:#15291F;--bad:#F09184}
+.ph .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:20px 18px 12px}
+.ph .brand h1{font-size:21px;font-weight:800;line-height:1.25}
+.ph .brand p{font-size:12.5px;color:var(--sec);margin-top:2px}
+.ph .rbs{display:flex;gap:8px}
+.ph .rb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ph .rb svg{width:19px;height:19px}
+.ph .wrap{padding:0 16px 16px;display:grid;gap:12px}
+.ph .hero{background:var(--hero);color:var(--hero-ink);border-radius:var(--r);padding:18px 18px 16px}
+.ph .hero-row{display:flex;align-items:baseline;gap:8px}
+.ph .n{font-size:54px;font-weight:800;line-height:1}
+.ph .unit{font-size:16px;font-weight:600;color:var(--hero-sec)}
+.ph .lbl{font-size:13.5px;color:var(--hero-sec);margin-top:6px}
+.ph .meter{height:7px;border-radius:99px;background:var(--track);margin-top:14px;overflow:hidden}
+.ph .meter i{display:block;height:100%;border-radius:inherit;background:var(--acc)}
+.ph .meter-l{font-size:12.5px;color:var(--hero-sec);margin-top:6px}
+.ph .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.ph .card h2{font-size:15.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ph .badge{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--tint);color:var(--tint-ink);white-space:nowrap}
+.ph .task{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ph h2+.task{border-top:0}
+.ph .tick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--card);transition:.2s}
+.ph .tick svg{width:15px;height:15px;stroke-width:3;opacity:0}
+.ph .task.done .tick{background:var(--mark);border-color:var(--mark)}
+.ph .task.done .tick svg{opacity:1}
+.ph .task.done .t-title{text-decoration:line-through;color:var(--sec)}
+.ph .t-title{font-size:14.5px;font-weight:600;line-height:1.4}
+.ph .t-meta{font-size:12.5px;color:var(--sec)}
+.ph .les-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ph .les-head h3{font-size:18px;font-weight:800;line-height:1.35}
+.ph .pg{font-size:12px;font-weight:500;padding:1px 9px;border-radius:99px;border:1px solid var(--line);color:var(--sec);white-space:nowrap}
+.ph .intro{background:var(--tint);color:var(--tint-ink);border-radius:var(--r2);padding:12px 14px;font-size:14px}
+.ph .intro .tag{display:inline-block;font-size:11.5px;font-weight:700;margin-bottom:2px;opacity:.85}
+.ph .q-lab{font-size:13px;font-weight:700;color:var(--mark);margin-top:14px}
+.ph .quote{font-family:var(--book);font-size:17px;line-height:1.95;border-inline-start:3px solid var(--mark);padding-inline-start:12px;margin-top:4px}
+.ph .kind{font-size:12.5px;font-weight:700;color:var(--mark)}
+.ph .q-text{font-size:16px;font-weight:600;line-height:1.55;margin-top:4px}
+.ph .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ph .opt{min-height:48px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg);font-weight:700;font-size:15.5px;transition:.2s}
+.ph .opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.ph .opt.wrong{border-color:var(--bad);color:var(--bad)}
+.ph .verdict{font-size:14px;margin-top:12px;color:var(--ink)}
+.ph .verdict b{color:var(--ok)}
+.ph .tabs{display:flex;justify-content:space-around;padding:8px 6px 12px;border-top:1px solid var(--line);background:var(--card)}
+.ph .tab{display:grid;justify-items:center;gap:1px;font-size:11.5px;font-weight:600;color:var(--sec);min-height:48px;min-width:52px;padding:4px 6px;position:relative}
+.ph .tab svg{width:21px;height:21px}
+.ph .tab.on{color:var(--mark)}
+
+/* ===== الجرافيت الانسيابي (مشترك بين الثلاثة) ===== */
+.g{--r:28px;--r2:20px;--mark:#C9432A;--acc:#FF8A6B;--on-acc:#3A0F05;--tint:#EAD6CF;--tint-ink:#9C3019;--track:rgba(255,255,255,.12);--hero-ink:#F4F2EE;--hero-sec:#B3AFA8}
+.g.night{--mark:#FF7A5C;--acc:#FF9478;--on-acc:#2E0C04;--tint:#33211C;--tint-ink:#FFAD96;--track:rgba(255,255,255,.10);--hero-ink:#F3F1EE;--hero-sec:#A9A6A0;--bg:#121213;--card:#1C1C1E;--soft:#232326;--line:#2F2F32;--ink:#F1EFEC;--sec:#A3A09B;--hero:#222225;--hero2:#2D2D31;--shade:rgba(0,0,0,.6)}
+.g button{transition:transform .15s,background-color .25s,color .25s}
+.g button:active{transform:scale(.97)}
+.g .rb{border:0;background:var(--hero);color:var(--hero-ink)}
+.g .hero{background:radial-gradient(130% 120% at 90% -10%,var(--hero2),var(--hero) 62%);border-radius:30px}
+.g .meter{height:9px}
+.g .meter i{background:linear-gradient(270deg,var(--mark),var(--acc))}
+.g .card{border:0;box-shadow:0 1px 1px rgba(0,0,0,.03),0 16px 34px -24px var(--shade)}
+.g .card h2{margin-bottom:6px}
+.g .task{border:0;background:var(--soft);border-radius:18px;padding:10px 12px;margin-top:8px}
+.g .tick{border-color:var(--line)}
+.g .intro{border-radius:20px}
+.g .quote{border-inline-start:0;background:var(--soft);border-radius:20px;padding:10px 16px;box-shadow:inset -4px 0 0 var(--mark)}
+.g .opt{border:0;background:var(--soft);border-radius:99px;min-height:52px}
+.g .opt.right{box-shadow:inset 0 0 0 2px var(--ok)}
+.g .opt.wrong{box-shadow:inset 0 0 0 2px var(--bad);background:var(--soft)}
+.g .pg{border:0;background:var(--soft)}
+.g .tabs{margin:4px 14px 14px;border-radius:30px;background:var(--hero);border:0;padding:7px 6px}
+.g .tab{color:var(--hero-sec);border-radius:22px;min-height:48px}
+.g .tab.on{color:var(--hero-ink);background:rgba(255,255,255,.09)}
+.g .tab.on::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+
+/* المختار: جرافيت عائم، بصدر «المتصل» وخلفيته الرملية */
+.dir-gx{--bg:#DBD5CC;--card:#E5E0D8;--soft:#DFD9D0;--line:#CBC4B9;--ink:#1F1C19;--sec:#655E55;--hero:#2A2927;--hero2:#383633;--shade:rgba(40,34,26,.28)}
+.dir-gx.night{--hero:#1E1E20;--hero2:#29292C}
+.dir-gx .top{background:var(--hero);color:var(--hero-ink)}
+.dir-gx .brand p{color:var(--hero-sec)}
+.dir-gx .rb{background:rgba(255,255,255,.08)}
+.dir-gx .hero{background:var(--hero);border-radius:0;margin:0 -16px;padding:4px 22px 62px;position:relative}
+.dir-gx .hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:34px;background:var(--bg);border-radius:34px 34px 0 0;transition:background-color .3s}
+.dir-gx .hero+.card{margin-top:-26px;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="head">
+  <h1>معاينة تصميم القانون الإداري</h1>
+  <p>الجولة الثالثة: «العائم» بخلفية «المتصل» الرملية وصدره الجرافيتي. لكل هاتف زر للوضع الليلي، وفيه سؤال يُجاب ومهام تُعلَّم. النصوص عيّنة من بيانات الموقع القديم، والأرقام للمعاينة وحدها.</p>
+</header>
+<div class="nav">
+  <div id="jumps" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div class="arrows">
+    <button type="button" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" id="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+</div>
+<main class="sc" id="sc"></main>
+<p class="foot">ما تختاره يُنقل تنسيقه إلى الموقع كما هو، فاجمع ملاحظاتك على الاتجاهات كلها في رسالة واحدة.</p>
+<script>
+{
+const ic={
+  mark:'<svg viewBox="0 0 24 24"><path d="M18 21l-6-4.5L6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/></svg>',
+  moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V19.5a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg>',
+  plan:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>',
+  sum:'<svg viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 3.5 4.5v14c4.5 0 7 .5 8.5 2 1.5-1.5 4-2 8.5-2v-14C16 4.5 13.5 5 12 6.5z"/><path d="M12 6.5v14"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.8"/><path d="M12 17.2h.01"/></svg>',
+  rev:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h14"/></svg>'
+};
+const dirs=[
+  {k:'gx',name:'جرافيت عائم بصدر متصل',font:'"Baloo Bhaijaan 2",system-ui,sans-serif',d:'الرأس والعدّ لوح جرافيتي تعلوه الخلفية الرملية بانحناءة واسعة كما في «المتصل»، وما تحته كله من «العائم»: بطاقات بلا حدود تطفو بظلال لينة، وصفوف مستديرة، وشريط أقسام جرافيتي عائم.'}
+];
+const exam=new Date('2026-12-21T00:00:00+03:00');
+const days=Math.max(0,Math.ceil((exam-Date.now())/864e5));
+const tabs=[['home','الرئيسية'],['plan','الخطة'],['sum','الملخصات'],['quiz','الأسئلة'],['rev','المراجعة']];
+const phone=x=>`<article class="ph g dir-${x.k}" style="--ui:${x.font}" aria-label="اتجاه ${x.name}">
+<header class="top"><div class="brand"><h1>القانون الإداري</h1><p>النهائي · شامل للمنهج</p></div>
+<div class="rbs"><button type="button" class="rb" aria-label="دفتر الأخطاء">${ic.mark}</button><button type="button" class="rb mode" aria-label="الوضع الليلي">${ic.moon}</button></div></header>
+<div class="wrap">
+<section class="hero"><div class="hero-row"><span class="n">${days}</span><span class="unit">يوماً</span></div><p class="lbl">حتى الاختبار النهائي، الاثنين 21 ديسمبر</p><div class="meter"><i style="width:14%"></i></div><p class="meter-l">أنجزتَ 4 دروس من 29</p></section>
+<section class="card"><h2>مهام اليوم <span class="badge">46 دقيقة</span></h2>
+<div class="task done"><button type="button" class="tick" aria-label="تم">${ic.check}</button><div><p class="t-title">تعلّم: صور المركزية وتقديرها</p><p class="t-meta">ص80–84 · 32 دقيقة</p></div></div>
+<div class="task"><button type="button" class="tick" aria-label="تم">${ic.check}</button><div><p class="t-title">تسميع: أوامر الرئيس المشروعة وغير المشروعة</p><p class="t-meta">8 دقائق</p></div></div>
+<div class="task"><button type="button" class="tick" aria-label="تم">${ic.check}</button><div><p class="t-title">مراجعة دفتر الأخطاء</p><p class="t-meta">6 أخطاء · 6 دقائق</p></div></div></section>
+<section class="card"><div class="les-head"><h3>تعريف المركزية وأسسها</h3><span class="pg">ص71</span></div>
+<div class="intro"><span class="tag">للفهم لا للحفظ</span><p>المركزية أن تكون سلطة القرار الإداري في يد الحكومة، وأن يخضع من دونها لسلطتها الرئاسية.</p></div>
+<p class="q-lab">تعريف المركزية</p><blockquote class="quote">المركزية تعني تركيز أو حصر صلاحيات الوظيفة الإدارية في يد الإدارة المركزية (الحكومة)…</blockquote></section>
+<section class="card"><p class="kind">صح أم خطأ</p><p class="q-text">تحولت الدولة الحديثة من دولة المرافق إلى الدولة الحارسة للنشاط الفردي.</p>
+<div class="opts"><button type="button" class="opt" data-v="t">صح</button><button type="button" class="opt" data-v="f">خطأ</button></div>
+<p class="verdict" hidden><b>خطأ.</b> العكس: تحولت من دولة حارسة للنشاط الفردي إلى دولة المرافق أو الدولة الخادمة للمجتمع. <span class="pg">ص5</span></p></section>
+</div>
+<nav class="tabs">${tabs.map((t,i)=>`<button type="button" class="tab${i===0?' on':''}">${ic[t[0]]}${t[1]}</button>`).join('')}</nav>
+</article>`;
+const sc=document.getElementById('sc');
+sc.innerHTML=dirs.map(x=>`<div class="slot" id="dir-${x.k}">${phone(x)}<div class="about"><h2>${x.name}</h2><p>${x.d}</p></div></div>`).join('');
+const jumps=document.getElementById('jumps');
+jumps.innerHTML=dirs.map((x,i)=>`<button type="button" class="jump${i===0?' on':''}" data-i="${i}">${x.name}</button>`).join('');
+const root=document.documentElement.dataset.theme;
+let dark=false;try{dark=root?root==='dark':matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
+document.querySelectorAll('.ph').forEach(p=>{
+  if(dark)p.classList.add('night');
+  p.querySelector('.mode').addEventListener('click',()=>p.classList.toggle('night'));
+  p.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    if(p.dataset.ans)return;p.dataset.ans='1';
+    const ok=b.dataset.v==='f';b.classList.add(ok?'right':'wrong');
+    if(!ok)p.querySelector('.opt[data-v="f"]').classList.add('right');
+    p.querySelector('.verdict').hidden=false;
+  }));
+  p.querySelectorAll('.tick').forEach(t=>t.addEventListener('click',()=>t.closest('.task').classList.toggle('done')));
+  p.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{p.querySelectorAll('.tab').forEach(o=>o.classList.remove('on'));t.classList.add('on')}));
+});
+const slots=[...sc.children];let cur=0;
+const mark=i=>{cur=i;jumps.querySelectorAll('.jump').forEach((j,n)=>j.classList.toggle('on',n===i))};
+const go=i=>{i=Math.max(0,Math.min(slots.length-1,i));mark(i);slots[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+jumps.addEventListener('click',e=>{const b=e.target.closest('.jump');if(b)go(+b.dataset.i)});
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6)mark(slots.indexOf(en.target))})},{root:sc,threshold:[.6]});
+slots.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
