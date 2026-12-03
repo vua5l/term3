@@ -246,7 +246,7 @@ function validateChapter(S, ch, opt) {
     const w = 'tables[' + i + '] ' + (t && t.id);
     uid(w, t.id, new RegExp('^' + ch.id + 't\\d+$'));
     if (!isStr(t.title)) E(w + ': missing title');
-    if (!Array.isArray(t.cols) || t.cols.length < 3) E(w + ': cols[] needs 3+ (first is «وجه المقارنة»)');
+    if (!Array.isArray(t.cols) || t.cols.length < (legacy ? 2 : 3)) E(w + ': cols[] needs 3+ (first is «وجه المقارنة»)');
     else if (t.cols[0] !== 'وجه المقارنة') W(w + ': first column is usually «وجه المقارنة»');
     if (!Array.isArray(t.rows) || !t.rows.length) E(w + ': rows[] missing');
     else t.rows.forEach((r, j) => { if (!Array.isArray(r) || r.length !== (t.cols || []).length) E(w + '.rows[' + j + ']: length != cols'); });

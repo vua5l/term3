@@ -23,9 +23,10 @@ function buildDefs(S, site) {
     if (S.checks.defs === 'summary') {
       (c.lessons || []).forEach((l) => (Array.isArray(l.summary) ? l.summary : []).forEach((b) => {
         if (!lib.isDefBlock(b)) return;
-        if (!b.def || !b.def.card) throw new Error(l.id + ': the definition «' + (b.def && b.def.term) + '» has no derived card yet (run merge.js or apply.js on its chapter file first)');
-        const id = idOf('card:' + b.def.card);
-        items.push({ id, n: items.length + 1, term: b.def.term, ch: c.id, les: l.id, pg: String(b.pg), from: b.def.card, sum: false, parts: b.parts, hide: b.def.hide || [] });
+        const legacy = (S.checks.legacy || []).includes(c.id);   /* فصل منقول كما هو: تعريفاته بلا بطاقات مشتقة بقرار صاحب الموقع */
+        if (!b.def || (!b.def.card && !legacy)) throw new Error(l.id + ': the definition «' + (b.def && b.def.term) + '» has no derived card yet (run merge.js or apply.js on its chapter file first)');
+        const id = idOf(b.def.card ? 'card:' + b.def.card : 'legacy:' + l.id + ':' + b.def.term + ':' + b.pg);
+        items.push({ id, n: items.length + 1, term: b.def.term, ch: c.id, les: l.id, pg: String(b.pg), from: b.def.card || (l.id + '-summary'), sum: false, parts: b.parts, hide: b.def.hide || [] });
         if (b.def.fam) (famMap[b.def.fam] = famMap[b.def.fam] || []).push(id);
       }));
       return;
