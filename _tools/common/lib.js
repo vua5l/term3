@@ -44,7 +44,8 @@ const DEFAULTS = {
     mix: { cardsMin: 5, objectiveMin: 8, essayMin: 2, tfMinShare: 0, tfAim: '', mcqMaxPerLesson: 0 },   /* 0 = لا حدّ */
     similar: 0.8,           /* تنبيه الأسئلة المتقاربة: حدّ التشابه، و0 يطفئه */
     longest: 0.4,           /* تنبيه الجواب الصحيح الأطول: حصة الأسئلة التي يُنبَّه عندها، و0 يطفئه */
-    dupDefs: true           /* تنبيه التعريفات المكررة */
+    dupDefs: true,          /* تنبيه التعريفات المكررة */
+    legacy: []              /* فصول نُقلت كما هي من موقع سابق بقرار صاحب الموقع ("c1"…): لا يُطلب فيها ما لم يكن في صيغتها القديمة، وهو نوع الخطأ والفرق الجوهري وبطاقة نص الكتاب المشتقة */
   },
   smoke: { routes: ['#home', '#plan', '#sum', '#quiz', '#rev', '#review', '#eve', '#nb', '#cells'] }
 };
@@ -82,6 +83,7 @@ function loadSubject(arg) {
     const v = k.split('.').reduce((o, p) => o[p], S);
     if (!ENUMS[k].includes(v)) die(file + ': ' + k + ' must be one of ' + ENUMS[k].join(' | ') + ' (got ' + JSON.stringify(v) + ')');
   });
+  if (!Array.isArray(S.checks.legacy) || !S.checks.legacy.every((c) => typeof c === 'string' && /^c\d+$/.test(c))) die(file + ': checks.legacy must list chapter ids like ["c1", "c2"]');
   const C = S.scan, okDpi = (d) => Number.isInteger(d) && d >= 72 && d <= 1200;
   if (!okDpi(C.dpi) || !okDpi(C.zoom)) die(file + ': scan.dpi and scan.zoom must be whole numbers between 72 and 1200');
   if (!Array.isArray(C.readings) || C.readings.length < 2) die(file + ': scan.readings must list at least two readings');

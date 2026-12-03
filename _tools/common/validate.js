@@ -14,6 +14,7 @@ const notes = require('./warnings');
 function validateChapter(S, ch, opt) {
   opt = opt || {};
   const C = S.checks, ETYPES = lib.ETYPES;
+  const legacy = (C.legacy || []).includes(ch.id), ET = C.errorTypes && !legacy;   /* فصل منقول كما هو: لا نوع خطأ ولا فرق جوهري ولا بطاقة مشتقة */
   const { isStr, toLatin, norm, pgNums } = lib;
   const errors = [], warns = [];
   const E = (m) => errors.push(m), W = (m) => warns.push(m);
@@ -157,7 +158,7 @@ function validateChapter(S, ch, opt) {
         if (k.bk) verbatim(w, k.back, k.pg);
         if (C.defs === 'summary') {
           if (k.auto === true) { if (!linked.has(k.id)) E(w + ': derived card ' + k.id + ' has no definition in the summary (run merge to remove it)'); }
-          else if (k.bk === true) E(w + ': a card holding the book\'s exact definition is derived, not written: write the definition once in the summary (q block with def and parts) and delete this card');
+          else if (k.bk === true && !legacy) E(w + ': a card holding the book\'s exact definition is derived, not written: write the definition once in the summary (q block with def and parts) and delete this card');
         }
       } else if (k.type === 'count') {
         if (!Array.isArray(k.items) || !k.items.every(isStr)) E(w + ': count needs items[]');
@@ -178,7 +179,7 @@ function validateChapter(S, ch, opt) {
       if (C.exp && q.exp !== undefined && q.exp !== 1) E(w + ': exp must be 1 when present');
       if (q.k === 'tf') {
         tfN++; if (q.a === true) tfTrue++; if (typeof q.a !== 'boolean') E(w + ': tf needs a true|false');
-        if (C.errorTypes) {
+        if (ET) {
           if (q.a === false && !ETYPES.includes(q.e)) E(w + ': a false statement needs e (its error type), one of: ' + ETYPES.join(' | '));
           if (q.a === true && q.e !== undefined) E(w + ': a true statement has no e');
         }
@@ -191,7 +192,7 @@ function validateChapter(S, ch, opt) {
           if (!Number.isInteger(q.a) || q.a < 0 || q.a > 3) E(w + ': mcq a must be 0..3');
           else {
             mcqPos[q.a]++;
-            if (C.errorTypes) {
+            if (ET) {
               if (!Array.isArray(q.e) || q.e.length !== 4) E(w + ': mcq needs e[4] (null for the correct option, an error type for each wrong one)');
               else q.e.forEach((t, j) => { if (j === q.a ? t !== null : !ETYPES.includes(t)) E(w + ': e[' + j + '] ' + (j === q.a ? 'must be null (correct option)' : 'must be an error type')); });
             }
@@ -205,7 +206,7 @@ function validateChapter(S, ch, opt) {
         if (!isStr(q.a)) E(w + ': fill needs a');
         if (!Array.isArray(q.opts) || q.opts.length !== 4 || !q.opts.includes(q.a)) E(w + ': fill needs 4 opts including a');
         else if (new Set(q.opts.map(norm)).size !== 4) E(w + ': fill opts not unique');
-        else if (C.errorTypes) {
+        else if (ET) {
           if (!Array.isArray(q.e) || q.e.length !== 4) E(w + ': fill needs e[4] aligned with opts (null for the answer)');
           else q.e.forEach((t, j) => { const right = q.opts[j] === q.a; if (right ? t !== null : !ETYPES.includes(t)) E(w + ': e[' + j + '] ' + (right ? 'must be null (the answer)' : 'must be an error type')); });
         }
@@ -249,7 +250,7 @@ function validateChapter(S, ch, opt) {
     else if (t.cols[0] !== 'وجه المقارنة') W(w + ': first column is usually «وجه المقارنة»');
     if (!Array.isArray(t.rows) || !t.rows.length) E(w + ': rows[] missing');
     else t.rows.forEach((r, j) => { if (!Array.isArray(r) || r.length !== (t.cols || []).length) E(w + '.rows[' + j + ']: length != cols'); });
-    if (!isStr(t.core)) E(w + ': missing core (الفرق الجوهري)');
+    if (!isStr(t.core) && !legacy) E(w + ': missing core (الفرق الجوهري)');
     checkPg(w, t.pg);
   });
   if (C.defs === 'chapter') {

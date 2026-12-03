@@ -30,6 +30,7 @@
 | `checks.mix` | `cardsMin 5` `objectiveMin 8` `essayMin 2` | حدود التنبيه في الدرس. `tfMinShare` و`tfAim` و`mcqMaxPerLesson` صفر: لا حدّ إلا لمادة يقتضيه شكل اختبارها |
 | `checks.dates` | `off` | `warn` لمادة تُحذف تواريخها |
 | `checks.errorTypes` · `exp` · `steps` · `blocks` · `minutesMax` | `true` `true` `true` الستة `75` | أنواع الأخطاء، وعلامة «متوقع»، والخطوات المرتبة، وأنواع كتل الملخص |
+| `checks.legacy` | `[]` | فصول نُقلت كما هي من موقع سابق بقرار صاحب الموقع: لا يُطلب فيها نوع الخطأ ولا «الفرق الجوهري» في جداولها، وتُقبل فيها بطاقات بنص الكتاب مكتوبة باليد |
 | `checks.similar` · `longest` · `dupDefs` | `0.8` `0.4` `true` | التنبيهات الثلاثة، و`0` أو `false` يطفئ الواحد منها |
 | `smoke.routes` | شاشات law135 | الشاشات التي يمرّ عليها فحص المتصفح |
 
