@@ -40,6 +40,9 @@ if (D.v !== 1) E('v must be 1');
 
 /* --- العناصر --- */
 const ids = new Set(), byId = {};
+/* المعرّفات ثابتة في defs-ids.json لا تُشتق من الموضع: فصل يُبنى بعد فصل يليه (c16 بُني بعد نشر c17) يأخذ معرّفات جديدة في موضعه بين الفصول */
+const idsFile = path.join(DIR, 'data', 'defs-ids.json');
+const knownIds = new Set(fs.existsSync(idsFile) ? Object.values(JSON.parse(fs.readFileSync(idsFile, 'utf8'))) : []);
 let book = 0, sum = 0, cards = 0, quotes = 0, l31 = 0, prevN = 0;
 const ALLOWED = ['id', 'n', 'term', 'ch', 'les', 'pg', 'from', 'sum', 'parts', 'hide'];
 D.items.forEach((it, i) => {
@@ -54,7 +57,7 @@ D.items.forEach((it, i) => {
   if (!Number.isInteger(it.n)) E(w + ': n must be an integer');
   else {
     if (it.n <= prevN) E(w + ': n ' + it.n + ' must increase (after ' + prevN + ')');
-    if (it.id !== 'd' + it.n) E(w + ': id must be "d' + it.n + '"');
+    if (!knownIds.has(it.id)) E(w + ': id ' + it.id + ' is not in data/defs-ids.json');
     prevN = it.n;
   }
   if (!isStr(it.term) || it.term !== it.term.trim()) E(w + ': term missing or padded');
