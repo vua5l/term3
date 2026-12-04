@@ -117,8 +117,9 @@ var CELLS = [], CBY = {};
       .replace(/[^ء-يA-Za-z0-9]+/g, ' ').trim();
   }
   TB.forEach(function (t) {
-    var cols = arr(t.cols); if (cols.length < 3) return;
+    var cols = arr(t.cols), skip = arr(t.noCells); if (cols.length < 3) return;
     arr(t.rows).forEach(function (r, ri) {
+      if (skip.indexOf(ri) > -1) return; /* noCells: صفوف أرقام المواد، تبقى في الجدول ولا تدخل «سؤال الخانة» */
       r = arr(r);
       var vals = cols.map(function (_, ci) { return ci ? nz(r[ci]) : ''; });
       for (var ci = 1; ci < cols.length; ci++) {
