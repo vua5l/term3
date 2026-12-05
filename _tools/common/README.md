@@ -51,7 +51,7 @@
 | `make-skeleton.js` | يكتب فصلاً لم يُبنَ دروساً معلّقة، من خطة الدروس | `… make-skeleton.js law140 c8 "<title>" "<name>" [--only A-B --out جزء.js]` |
 | `make-defs.js` | يولّد `data/defs.js` (خانة التعريفات) و`defs-ids.json` | `… make-defs.js law140 [--check]` |
 | `defs-check.js` | يفحص خانة التعريفات، وأنها مطابقة لملفات الفصول الآن | `… defs-check.js law140` |
-| `make-lessons.js` | يولّد `lessons.json` بترتيب `config.js` | `… make-lessons.js law140 [--check]` |
+| `make-lessons.js` | يولّد `lessons.json` بترتيب `config.js`، ويُسقط ما استُثني بـ`exclude` فيه (الباب 19 ج من `BEHAVIOR.md`) | `… make-lessons.js law140 [--check]` |
 | `make-gemini.js` | صفحة «نسخة جيمني» لدفعة: التعليمات ثم نسخة المراجعة، وأزرار نسخ، وتذكير برفع ملف صفحات الدفعة معها | `… make-gemini.js law140 review.md <رقم الدفعة> "<الدروس>" > index.html` |
 | `smoke.js` | يفتح الموقع في متصفح بمقاس الجوال، فاتحاً وداكناً، ويمرّ على الشاشات ودروس النطاق | `… smoke.js law140 <أول درس> <آخر درس>` |
 | `runcheck.py` | فحص التشغيل: يجيب تسميع درس، ويتحقق من الحفظ وبقائه بعد إغلاق الصفحة وإشارات الجدول | `python3 _tools/common/runcheck.py law140 <المنفذ> <درس>` وخادم محلي في الجذر |

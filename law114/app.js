@@ -77,6 +77,28 @@ function minutesText(m) {
 }
 
 /* ---------- المحتوى: الفصول بترتيب config.js، ثم الدروس والبطاقات والأسئلة بمعرّفاتها ---------- */
+/* law114: الموضوعات المستثناة من الاختبار (exclude في config.js). ما يحمل علامة موضوع منها في ex يُخفى من الموقع كله:
+   الدرس كله، أو كتلة الملخص، أو البطاقة، أو السؤال، أو المقالي كله أو نقطة منه، أو الجدول كله، أو سطر الليلة؛ وexRows في الجدول
+   لصفوفه، وexIntro في الدرس لأسطر تمهيده. ولا يُمسح شيء من الملفات، فحذف الموضوع من القائمة يعيده كما كان بتقدمه.
+   ودقائق الدرس المستثنى بعضه تنقص بنسبة حروف كتل ملخصه المخفية، بالحساب نفسه الذي يكتب به make-lessons.js دقائقه للجدول */
+var EXCL = arr(CFG.exclude).map(String), HIDK = {};
+function exOut(t) { return (Array.isArray(t) ? t : (t == null ? [] : [t])).some(function (x) { return EXCL.indexOf(String(x)) > -1; }); }
+function exRowsOf(t) { var h = {}; if (t.exRows && typeof t.exRows === 'object') Object.keys(t.exRows).forEach(function (k) { if (exOut(t.exRows[k])) h[+k] = 1; }); return h; }
+/* درس مستثنى كله: رابطه يقول ذلك بدل «لا يوجد هذا الدرس» */
+var EXL = {};
+RAW_EXL();
+function RAW_EXL() { arr(window.LAW114 && window.LAW114.chapters).forEach(function (c) { arr(c && c.lessons).forEach(function (l) { if (l && l.id && exOut(l.ex)) EXL[num(l.id)] = l; }); }); }
+function exGoneText(n) { var l = EXL[+n]; return l ? 'درس «' + esc(l.title) + '» مستثنى من الاختبار، فأُخفي من الموقع (' + esc(arr(l.ex).concat(typeof l.ex === 'string' ? [l.ex] : []).join('، ')) + ').' : 'لا يوجد هذا الدرس.'; }
+function exLesson(l) {
+  var all = 0, vis = 0;
+  l.sumAll = l.summary;
+  l.summary.forEach(function (b) {
+    var n = JSON.stringify(b == null ? '' : b).length; all += n;
+    if (b && exOut(b.ex)) { b.hid = true; if (b.def && b.def.card) HIDK[b.def.card] = 1; } else vis += n;
+  });
+  if (vis < all) { l.summary = l.summary.filter(function (b) { return !(b && b.hid); }); l.minutes = Math.max(1, Math.round((+l.minutes || 1) * vis / all)); }
+  if (l.exIntro && typeof l.exIntro === 'object') l.intro = arr(l.intro).filter(function (s, i) { return !exOut(l.exIntro[i]); });
+}
 var RAW = window.LAW114 && Array.isArray(window.LAW114.chapters) ? window.LAW114.chapters : [];
 var CHS = [], CH = {}, LES = [], LBY = {}, Q = {}, QL = [], E = {}, EL = [], K = {}, KL = [], TB = [];
 (function build() {
@@ -89,23 +111,27 @@ var CHS = [], CH = {}, LES = [], LBY = {}, Q = {}, QL = [], E = {}, EL = [], K =
     c.n = num(c.id); c.title = c.title || ''; c.name = c.name || c.title || c.id; c.pages = c.pages || '';
     c.lessons = arr(c.lessons); c.tables = arr(c.tables); c.night = arr(c.night);
     c.les = []; c.qs = [];
-    CHS.push(c); CH[c.id] = c;
+    var gone = c.lessons.length > 0 && c.lessons.every(function (l) { return l && exOut(l.ex); });   /* law114: فصل استُثنيت دروسه كلها */
+    if (!gone) { CHS.push(c); CH[c.id] = c; }
     c.lessons.forEach(function (l) {
-      if (!l || !/^l\d+$/.test(l.id || '') || LBY[l.id]) return;
+      if (!l || !/^l\d+$/.test(l.id || '') || LBY[l.id] || exOut(l.ex)) return;
       l.ch = c; l.no = LES.length + 1; l.n = num(l.id); l.title = l.title || l.id; l.pages = l.pages || '';
       l.summary = arr(l.summary); l.cards = arr(l.cards); l.objective = arr(l.objective); l.essay = arr(l.essay);
+      exLesson(l);
       LES.push(l); LBY[l.id] = l; c.les.push(l);
-      l.cards = l.cards.filter(function (k) { if (!k || !k.id || K[k.id]) return false; k.les = l; k.ch = c; K[k.id] = k; KL.push(k); return true; });
+      l.cards = l.cards.filter(function (k) { if (!k || !k.id || K[k.id] || exOut(k.ex) || HIDK[k.id]) return false; k.les = l; k.ch = c; K[k.id] = k; KL.push(k); return true; });
       l.objective = l.objective.filter(function (q) {
-        if (!q || !q.id || Q[q.id] || !q.q) return false;
+        if (!q || !q.id || Q[q.id] || !q.q || exOut(q.ex)) return false;
         if ((q.k === 'mcq' || q.k === 'fill') && arr(q.opts).length < 2) return false;
         if (q.k !== 'tf' && q.k !== 'mcq' && q.k !== 'fill') return false;
         q.les = l; q.ch = c; Q[q.id] = q; QL.push(q); c.qs.push(q); return true;
       });
-      l.essay = l.essay.filter(function (e) { if (!e || !e.id || E[e.id] || !e.q) return false; e.les = l; e.ch = c; e.points = arr(e.points); E[e.id] = e; EL.push(e); return true; });
+      l.essay = l.essay.filter(function (e) { if (!e || !e.id || E[e.id] || !e.q || exOut(e.ex)) return false; e.les = l; e.ch = c; e.points = arr(e.points).filter(function (p) { return !(p && exOut(p.ex)); }); E[e.id] = e; EL.push(e); return true; });
     });
-    c.tables = c.tables.filter(function (t) { if (!t || !t.id || !arr(t.cols).length) return false; t.ch = c; TB.push(t); return true; });
-    c.night = c.night.filter(function (x) { return x && x.x; });
+    c.tables = gone ? [] : c.tables.filter(function (t) { if (!t || !t.id || !arr(t.cols).length || exOut(t.ex)) return false; t.ch = c; t.hid = exRowsOf(t); TB.push(t); return true; });
+    c.nightAll = c.night;   /* law114: «المهم» يشير إلى أسطر الليلة بمواضعها في الملف */
+    c.night.forEach(function (x) { if (x && exOut(x.ex)) x.hid = true; });
+    c.night = gone ? [] : c.night.filter(function (x) { return x && x.x && !x.hid; });
   });
 })();
 /* سؤال الخانة: كل خانة في جداول المقارنة يُسأل لأيّ عمود هي. وتُترك الخانة الفارغة، والمكررة في صفها
@@ -119,6 +145,7 @@ var CELLS = [], CBY = {};
   TB.forEach(function (t) {
     var cols = arr(t.cols); if (cols.length < 3) return;
     arr(t.rows).forEach(function (r, ri) {
+      if (t.hid && t.hid[ri]) return;
       r = arr(r);
       var vals = cols.map(function (_, ci) { return ci ? nz(r[ci]) : ''; });
       for (var ci = 1; ci < cols.length; ci++) {
@@ -139,7 +166,7 @@ var DEFS = [], DBY = {}, DLES = {};
   var D = window.LAW114_DEFS;
   if (!D || typeof D !== 'object') return;
   arr(D.items).forEach(function (d) {
-    if (!d || !d.id || DBY[d.id] || !d.term || !CH[d.ch] || !LBY[d.les]) return;
+    if (!d || !d.id || DBY[d.id] || !d.term || !CH[d.ch] || !LBY[d.les] || HIDK[d.from]) return;
     var parts = arr(d.parts).map(function (p) { return String(p == null ? '' : p).trim(); }).filter(Boolean);
     if (!parts.length) return;
     var x = { id: String(d.id), term: String(d.term), ch: CH[d.ch], les: LBY[d.les], pg: String(d.pg || LBY[d.les].pages), sum: d.sum === true,
@@ -176,7 +203,7 @@ function buildImp() {
   var no = 0;
   arr(D.groups).forEach(function (g) {
     var ls = arr(g && g.les).map(function (id) { return LBY[id]; }).filter(Boolean), lv = +g.lv || 0; if (!ls.length) return;
-    var night = arr(g.n).filter(function (k) { var m = String(k).split(':'); return CH[m[0]] && CH[m[0]].night[+m[1]]; });
+    var night = arr(g.n).filter(function (k) { var m = String(k).split(':'), x = CH[m[0]] && arr(CH[m[0]].nightAll)[+m[1]]; return x && x.x && !x.hid; });
     var x = { idx: IMP.length, lv: lv, no: lv ? ++no : 0, les: ls, cards: arr(g.c).filter(cardId), obj: arr(g.o).filter(function (id) { return Q[id]; }),
       rev: arr(g.t).filter(function (id) { return TBID[id]; }).concat(night) };
     IMP.push(x);
@@ -184,8 +211,8 @@ function buildImp() {
     x.cards.forEach(function (id) { K[id].imp = lv; });
     x.obj.forEach(function (id) { Q[id].imp = lv; });
     arr(g.t).forEach(function (id) { if (TBID[id]) TBID[id].imp = lv; });
-    night.forEach(function (k) { var m = String(k).split(':'); CH[m[0]].night[+m[1]].imp = lv; });
-    Object.keys(g.s || {}).forEach(function (lid) { var l = LBY[lid]; if (l) arr(g.s[lid]).forEach(function (i) { if (l.summary[i]) l.summary[i].imp = lv; }); });
+    night.forEach(function (k) { var m = String(k).split(':'); CH[m[0]].nightAll[+m[1]].imp = lv; });
+    Object.keys(g.s || {}).forEach(function (lid) { var l = LBY[lid]; if (l) arr(g.s[lid]).forEach(function (i) { var b = arr(l.sumAll || l.summary)[i]; if (b && !b.hid) b.imp = lv; }); });
     /* law114: الدرس في مجموعتين (أهم ومهم) يحمل أعلى درجتيه */
     ls.forEach(function (l) { if (!l.imp || lv < l.imp) { l.imp = lv; l.rank = x.no; } });
   });
@@ -777,6 +804,7 @@ function lessonsBlock() {
 function planHTML() {
   var h = '<div class="block-head"><h2>الخطة من جدول الاختبارات</h2>' + (INFO && INFO.progress ? '<span class="chip">أنجزت ' + (+INFO.progress.pct || 0) + '%</span>' : '') + '</div>' +
     '<p class="muted small p0">يوزّع الجدول الدروس على الأيام مع موادك الأخرى: يمرّ كل درس ثلاث مرات في أيام مختلفة، تعلّماً ثم تسميعين متباعدين، ثم مراجعة شاملة قبل الاختبار بيومين وتسميع ليلته.</p>';
+  if (EXCL.length) h += '<p class="muted small p0">مستثنى من الاختبار ومخفي من الموقع: ' + esc(EXCL.join('، ')) + '.</p>';   /* law114 */
   if (!INFO) return h + '<div class="empty"><b>افتح الصفحة مع الاتصال ليصلك الجدول</b></div>' + lessonsBlock();
   var t = todayISO(), days = (INFO.days || []).map(function (d) { return { date: d.date, minutes: d.minutes, tasks: realTasks(d.tasks) }; }).filter(function (d) { return d.tasks.length; });
   days.forEach(function (day) {
@@ -860,7 +888,7 @@ var LH_ICONS = {
 };
 function lhIcon(n) { return '<svg class="lh-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LH_ICONS[n] + '</svg>'; }
 function lessonHTML(n) {
-  var l = lesByN(n); if (!l) return '<div class="empty">لا يوجد هذا الدرس.</div><button type="button" class="btn ghost" data-go="#plan">الخطة</button>';
+  var l = lesByN(n); if (!l) return '<div class="empty">' + exGoneText(n) + '</div><button type="button" class="btn ghost" data-go="#plan">الخطة</button>';
   var i = LES.indexOf(l), prev = LES[i - 1], next = LES[i + 1], tbs = lesTables(l);
   var h = '<div class="block-head"><button type="button" class="link" data-go="#sum">الملخصات</button><span class="chip">الدرس ' + l.no + ' من ' + LES.length + '</span></div>' +
     '<section class="les-head lh"><p class="eyebrow">' + esc(chLabel(l.ch)) + '</p><h2>' + esc(l.title) + '</h2><i class="orn" aria-hidden="true"></i>' +
@@ -910,7 +938,7 @@ function stepsHTML(steps) {
 }
 function backHead(label, chip) { return '<div class="block-head"><button type="button" class="link" data-go="#home">' + esc(label || 'الرئيسية') + '</button>' + (chip ? '<span class="chip">' + esc(chip) + '</span>' : '') + '</div>'; }
 function recallHTML(n) {
-  var l = lesByN(n); if (!l) return '<div class="empty">لا يوجد هذا الدرس.</div>';
+  var l = lesByN(n); if (!l) return '<div class="empty">' + exGoneText(n) + '</div>';
   var recd = passedToday(l.id), qn = l.objective.length, tk = todayTask(l.id);
   if (tk && tk.kind !== 'recall') tk = null;
   return backHead('الرئيسية', 'تسميع') +
@@ -1811,7 +1839,7 @@ function icStep(dir) {
 /* جولة المراجعة: كل جدول في صفحة، ثم أسطر ورقة الليلة أو الفخاخ معاً */
 function impLine(id) {
   var m = /^(c\d+):(\d+)$/.exec(id);
-  if (m) return CH[m[1]] ? CH[m[1]].night[+m[2]] : null;
+  if (m) { var x = CH[m[1]] ? arr(CH[m[1]].nightAll)[+m[2]] : null; return x && !x.hid ? x : null; }
   m = /^n(\d+)$/.exec(id);
   return m ? IMPN[+m[1]] : null;
 }
@@ -1905,7 +1933,7 @@ function cmpHTML(t) {
   return '<section class="cmp" id="t-' + esc(t.id) + '"><div class="cmp-top"><h4>' + esc(t.title) + pg(t.pg) + expChip(t) + '</h4><span class="cmp-acts"><button type="button" class="mini" data-act="cmp-test" aria-pressed="false">اختبر نفسي</button>' +
     (askable ? '<button type="button" class="mini" data-act="cells-table" data-t="' + esc(t.id) + '">سؤال الخانة</button>' : '') + '</span></div>' +
     '<div class="zf"><table class="cmp-t"><thead><tr>' + cols.map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-    rows.map(function (r) { r = arr(r); return '<tr>' + cols.map(function (_, i) { var c = r[i] == null ? '' : r[i]; return i === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td data-act="cell">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
+    rows.map(function (r, ri) { if (t.hid && t.hid[ri]) return ''; r = arr(r); return '<tr>' + cols.map(function (_, i) { var c = r[i] == null ? '' : r[i]; return i === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td data-act="cell">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
     (t.core ? '<tr class="core"><th scope="row">الفرق الجوهري</th><td data-act="cell" colspan="' + Math.max(1, cols.length - 1) + '">' + esc(t.core) + '</td></tr>' : '') +
     '</tbody></table></div>' +
     '<div class="zbar"><span class="hint test-hint">املأ الخانة من ذاكرتك، ثم المسها لتنكشف</span><span class="hint zoom-hint">قرّب بإصبعين أو بالزرين</span>' +
@@ -2509,8 +2537,10 @@ paintMode();
 
 /* ---------- البدء ---------- */
 document.getElementById('brandName').textContent = CFG.name || 'مصادر الالتزام';
-document.getElementById('brandSub').textContent = [CFG.exam, CFG.scope].filter(Boolean).join(' · ');
-document.getElementById('brandSub').title = [CFG.part, CFG.scope].filter(Boolean).join(' · ');
+/* law114: عبارة النطاق تذكر عدد الموضوعات المستثناة، وعنوانها يسمّيها */
+function exCount(n) { return n === 1 ? 'موضوعاً واحداً' : n === 2 ? 'موضوعين' : n <= 10 ? n + ' موضوعات' : n + ' موضوعاً'; }
+document.getElementById('brandSub').textContent = [CFG.exam, (CFG.scope || '') + (EXCL.length ? ' عدا ' + exCount(EXCL.length) : '')].filter(Boolean).join(' · ');
+document.getElementById('brandSub').title = [CFG.part, CFG.scope, EXCL.length ? 'المستثنى: ' + EXCL.join('، ') : ''].filter(Boolean).join(' · ');
 (function () { var rs = ST.pref('revSub'); if (rs) revSub = rs; })();
 var topEl = document.getElementById('top');
 window.addEventListener('scroll', function () { topEl.classList.toggle('scrolled', window.scrollY > 4); }, { passive: true });
