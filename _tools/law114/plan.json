@@ -406,7 +406,7 @@
    "n": 1,
    "kind": "content",
    "range": "13-13",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": 47,
     "after": 49
@@ -419,6 +419,10 @@
     {
      "state": "reviewed",
      "date": "2026-11-12"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-06"
     }
    ],
    "file": "c1",
@@ -428,7 +432,7 @@
    "n": 2,
    "kind": "content",
    "range": "14-18",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": 49,
     "after": 59
@@ -441,6 +445,10 @@
     {
      "state": "reviewed",
      "date": "2026-11-12"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-06"
     }
    ],
    "file": "c2",
@@ -450,7 +458,7 @@
    "n": 3,
    "kind": "content",
    "range": "19-24",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": 59,
     "after": 73
@@ -463,6 +471,10 @@
     {
      "state": "reviewed",
      "date": "2026-11-12"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-06"
     }
    ],
    "file": "c3",
@@ -472,7 +484,7 @@
    "n": 4,
    "kind": "content",
    "range": "25-36",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": 73,
     "after": null
@@ -489,6 +501,10 @@
     {
      "state": "reviewed",
      "date": "2026-11-12"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-06"
     }
    ],
    "file": "c4",
@@ -498,7 +514,7 @@
    "n": 5,
    "kind": "content",
    "range": "37-44",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": 2,
     "after": null
@@ -511,6 +527,10 @@
     {
      "state": "reviewed",
      "date": "2026-11-15"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-06"
     }
    ],
    "file": "c7",
@@ -520,7 +540,7 @@
    "n": 6,
    "kind": "content",
    "range": "45-48",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -533,6 +553,10 @@
     {
      "state": "reviewed",
      "date": "2026-12-02"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-06"
     }
    ],
    "file": "c10",
@@ -542,7 +566,7 @@
    "n": 7,
    "kind": "content",
    "range": "49-51",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -555,6 +579,10 @@
     {
      "state": "reviewed",
      "date": "2026-12-03"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-06"
     }
    ],
    "file": "c11",
