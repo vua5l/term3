@@ -13,6 +13,17 @@ if (process.argv.length < 5) lib.die('usage: node smoke.js <subject> <first less
 const S = lib.loadSubject(process.argv[2]);
 const root = S.repo, first = +process.argv[3], last = +process.argv[4];
 const shot = (name) => path.join(os.tmpdir(), 'smoke-' + S.code + '-' + name + '.png');
+/* الدروس المستثناة من الاختبار (exclude في config.js، وأول من استعملها law114) مخفية من الموقع عمداً، فلا يُطلب لها ملخص */
+function hiddenLessons() {
+  try {
+    const site = lib.loadSite(S), EX = Array.isArray(site.cfg.exclude) ? site.cfg.exclude.map(String) : [];
+    const out = (t) => (Array.isArray(t) ? t : (t == null ? [] : [t])).some((x) => EX.includes(String(x)));
+    const s = new Set();
+    site.chapters.forEach((c) => (c.lessons || []).forEach((l) => { if (out(l.ex)) s.add(+String(l.id).slice(1)); }));
+    return s;
+  } catch (e) { return new Set(); }
+}
+const HIDDEN = hiddenLessons();
 /* المتصفح: ما يأتي مع playwright، وإلا فالمتصفح المثبت في الجهاز (CHROME يحدد مساره) */
 async function launch() {
   try { return await chromium.launch(); }
@@ -43,7 +54,7 @@ const server = http.createServer((req, res) => {
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(1200);
     const routes = S.smoke.routes.slice();
-    for (let n = first; n <= last; n++) routes.push('#l-' + n, '#r-' + n);
+    for (let n = first; n <= last; n++) if (!HIDDEN.has(n)) routes.push('#l-' + n, '#r-' + n);
     for (const r of routes) {
       await page.evaluate((h) => { location.hash = h; }, r);
       await page.waitForTimeout(150);
