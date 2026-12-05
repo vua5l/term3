@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 /* يولّد lessons.json لموقع law135 من ملفات الفصول بترتيب config.js.
+   وإن حمّل index.html ملف data/out.js (إخفاء المستبعد من الاختبار) طُبّق هنا كما في الموقع: لا يدخل الدرس المخفي،
+   ويؤخذ عنوان الدرس الجزئي وصفحاته ودقائقه منه، فيتبعه الجدول. وحذف سطره من index.html ثم التوليد يعيد الدروس كلها.
    الاستعمال: node make-lessons.js <مجلد الموقع> [--check]
    --check: يقارن بالملف الحالي ولا يكتب. */
 'use strict';
@@ -11,7 +13,7 @@ const dir = process.argv[2];
 const check = process.argv.includes('--check');
 if (!dir) { console.error('usage: node make-lessons.js <site folder> [--check]'); process.exit(2); }
 
-const ctx = { window: {} };
+const ctx = { window: {}, console };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(dir, 'config.js'), 'utf8'), ctx);
 const cfg = ctx.window.LAW135_CONFIG;
@@ -22,11 +24,15 @@ for (const id of cfg.chapters) {
   if (html.indexOf('src="data/' + id + '.js"') < 0) { console.error('index.html does not load data/' + id + '.js'); process.exit(1); }
   vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
 }
+const outFile = path.join(dir, 'data', 'out.js');
+const hiding = html.indexOf('src="data/out.js"') > -1;
+if (hiding) vm.runInContext(fs.readFileSync(outFile, 'utf8'), ctx, { filename: outFile });
 const byId = {};
 ctx.window.LAW135.chapters.forEach((c) => { byId[c.id] = c; });
 const seen = new Set();
 const rows = [];
 cfg.chapters.forEach((cid) => {
+  if (!byId[cid]) { if (hiding) return; console.error('chapter ' + cid + ' missing'); process.exit(1); } // فصل أخفاه out.js كله
   byId[cid].lessons.forEach((l) => {
     if (seen.has(l.id)) { console.error('duplicate lesson id ' + l.id); process.exit(1); }
     seen.add(l.id);
