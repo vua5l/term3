@@ -198,7 +198,9 @@ function buildImp() {
     return true;
   }
   IMPN = arr(D.notes).filter(function (x) { return x && x.x; });
-  if (IMPN.length) IMP.push({ idx: 0, lv: 1, no: 0, note: true, les: [], cards: [], obj: [], rev: IMPN.map(function (_, i) { return 'n' + i; }) });
+  IMPN.forEach(function (x) { if (exOut(x.ex)) x.hid = true; });   /* law114: ملاحظة من موضوع مستثنى، ومواضع الباقيات لا تتغير */
+  var nRev = IMPN.map(function (x, i) { return x.hid ? null : 'n' + i; }).filter(Boolean);
+  if (nRev.length) IMP.push({ idx: 0, lv: 1, no: 0, note: true, les: [], cards: [], obj: [], rev: nRev });
   Object.keys(D.defs || {}).forEach(function (id) { if (DBY[id]) DBY[id].imp = +D.defs[id]; });
   var no = 0;
   arr(D.groups).forEach(function (g) {
@@ -1841,7 +1843,7 @@ function impLine(id) {
   var m = /^(c\d+):(\d+)$/.exec(id);
   if (m) { var x = CH[m[1]] ? arr(CH[m[1]].nightAll)[+m[2]] : null; return x && !x.hid ? x : null; }
   m = /^n(\d+)$/.exec(id);
-  return m ? IMPN[+m[1]] : null;
+  return m && IMPN[+m[1]] && !IMPN[+m[1]].hid ? IMPN[+m[1]] : null;
 }
 function impRevHTML() {
   var n = IR.seq.length, s = IR.seq[IR.i];
