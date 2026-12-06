@@ -58,7 +58,7 @@ if ((ch.tables || []).length) {
   ch.tables.forEach((t) => {
     p('\n- ' + t.id + pg(t.pg) + ' ' + t.title + ' (' + t.cols.slice(1).join(' / ') + ')');
     t.rows.forEach((r) => p('    ' + r.join(' | ')));
-    p('    الفرق الجوهري: ' + t.core);
+    if (t.nums !== true) p('    الفرق الجوهري: ' + t.core);
   });
 }
 console.log(L.join('\n'));

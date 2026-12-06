@@ -247,10 +247,12 @@ function validateChapter(S, ch, opt) {
     uid(w, t.id, new RegExp('^' + ch.id + 't\\d+$'));
     if (!isStr(t.title)) E(w + ': missing title');
     if (!Array.isArray(t.cols) || t.cols.length < (legacy ? 2 : 3)) E(w + ': cols[] needs 3+ (first is «وجه المقارنة»)');
-    else if (t.cols[0] !== 'وجه المقارنة') W(w + ': first column is usually «وجه المقارنة»');
+    else if (t.cols[0] !== 'وجه المقارنة' && t.nums !== true) W(w + ': first column is usually «وجه المقارنة»');
     if (!Array.isArray(t.rows) || !t.rows.length) E(w + ': rows[] missing');
     else t.rows.forEach((r, j) => { if (!Array.isArray(r) || r.length !== (t.cols || []).length) E(w + '.rows[' + j + ']: length != cols'); });
-    if (!isStr(t.core) && !legacy) E(w + ': missing core (الفرق الجوهري)');
+    /* nums: true جدول «المدد النظامية» للفصل (المسألة، المدة، الموضع): ليس مقارنة، فلا «فرق جوهري» له */
+    if (t.nums !== undefined && t.nums !== true) E(w + ': nums is true or absent');
+    if (!isStr(t.core) && !legacy && t.nums !== true) E(w + ': missing core (الفرق الجوهري)');
     checkPg(w, t.pg);
   });
   if (C.defs === 'chapter') {
