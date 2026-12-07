@@ -1,0 +1,11 @@
+== c6 الباب الثاني · الفصل الأول: النفقة (تتمة) (138–161)
+  l17 155–161 38min: summary 38, cards 7, objective 20 (tf 16 mcq 4 fill 0), essay 5, defs 3 — نفقة الوالدين والوارثين، وتعدد مستحقي النفقة، وسقوط نفقة القريب
+  tables 2, night 5, defs 3
+  tf true/false: 8/8 · mcq answer positions [a=0..3]: 1 0 2 1 · mcq where the correct option is clearly the longest: 0/4 · fill 0
+
+WARNINGS (3):
+  - lesson l17.summary[18]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «دون الإخلال بأحكام النفقة المتعلقة بالأولاد والوالدين الواردة في هذا النظام: تجب نفقة كل م…»
+  - lesson l17.summary[27]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ةك» · b «يك» · c «ةك») in «وهل يدخل ذوي الأرحام - وهم الأقارب الذين ليسوا بذي فرض ولا تعصيب - في ذلك؟»
+  - chapter.lessons[0].summary[6].x: looks like a date (dates are not in the syllabus): «وأكدت السنة ذلك، كقوله ﷺ: «ابدأ بمن تعول: أمك، وأباك...» (النسائي 2532، وابن حبا»
+
+OK: no errors.

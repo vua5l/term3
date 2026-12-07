@@ -1,0 +1,21 @@
+== c7 الباب الثاني · الفصل الثاني: النسب (163–179)
+  l18 163–170 45min: summary 56, cards 10, objective 26 (tf 14 mcq 12 fill 0), essay 5, defs 11 — النسب: تمهيده، وطرق ثبوته، وشروط ثبوته بالفراش والإقرار
+  tables 1, night 5, defs 11
+  tf true/false: 7/7 · mcq answer positions [a=0..3]: 3 3 3 3 · mcq where the correct option is clearly the longest: 0/12 · fill 0
+
+WARNINGS (10):
+  - lesson l18.summary[2]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ق» · b «∅» · c «ق») in «والنسب في معناه العام هو القرابة، ولكن يراد به هنا: إثبات النسب المباشر، لا الإقرار بأخوة …»
+  - lesson l18.summary[3]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها؛ «في» لم تؤكدها قراءة (a «كز» · b «ماك» · c «كز») in «وعرّفه الشيخ ابن خنين بقوله: إلحاق إنسان بآخر بإضافة معتبرة إليه ثائب عن ولادة من وطء أو ت…»
+  - lesson l18.summary[6]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «4» · c «4») in «مع مراعاة حكم المادة (الرابعة والثلاثين) من هذا النظام:
+1 - لا يثبت نسب الولد إلى أبيه:
+أ …»
+  - lesson l18.summary[29]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «ومن فائدة الخلاف فيها: امتداد التربص بالمرتابة وهي المرأة التي تشك بوجود حمل في بطنها من ع…»
+  - lesson l18.summary[33]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «وفي» لم تؤكدها قراءة (a «وك» · b «وي» · c «وك»)؛ بعد «والاختبارات»: في القراءة الآلية «رات» وليست في المنقول in «فقد تحوط المنظم لما يسمى بالسُّبات؛ حيث يتم الحمل، وفي مرحلة ما يتوقف هذا الحمل عن النمو ل…»
+  - lesson l18.summary[37]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «ولو» لم تؤكدها قراءة (a «ولول» · b «ولول» · c «ولول»)؛ «في» لم تُقرأ في موضعها؛ «في» لم تؤكدها قراءة (a «ب» · b «4» · c «ب») in «يشترط لثبوت النسب بالإقرار بالبنوة ولو في مرض الموت الآتي:
+1 - أن يكون المقِر بالغًا عاقلً…»
+  - lesson l18.summary[48]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «لمثل» لم تؤكدها قراءة (a «مثل» · b «مثل» · c «مثل») in «وهو ما يُعبَّر عنه بتصديق الحسِّ له، بأن يكون المقَر به محتمل الثبوت من نسب المقِر، كأن يك…»
+  - chapter.lessons[0].summary[20].x: looks like a date (dates are not in the syllabus): «فالمولود أثناء قيام الزوجية يثبت نسبه إلى الزوجين بشرطي المادة، بلا حاجة إلى بين»
+  - chapter.lessons[0].summary[28].x: looks like a date (dates are not in the syllabus): «ومراجعها: بدائع الصنائع 4/ 18، والهداية 2/ 281، والإشراف للقاضي عبد الوهاب 1396،»
+  - chapter.lessons[0].summary[42].items[1]: looks like a date (dates are not in the syllabus): «السنة: قصة العسيف في الصحيحين: «فإن اعترفت فارجمها» (البخاري 2314، ومسلم 1697)، »
+
+OK: no errors.

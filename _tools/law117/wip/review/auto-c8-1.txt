@@ -1,0 +1,13 @@
+== c8 الباب الثالث · الفصل الأول: أحكام عامة للفرقة (181–183)
+  l21 181–183 20min: summary 19, cards 8, objective 14 (tf 8 mcq 6 fill 0), essay 3, defs 4 — تمهيد باب الفرقة، وحالاتها
+  tables 2, night 4, defs 4
+  tf true/false: 4/4 · mcq answer positions [a=0..3]: 1 2 2 1 · mcq where the correct option is clearly the longest: 0/6 · fill 0
+
+WARNINGS (2):
+  - lesson l21.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «2» · c «2») in «تحصل الفرقة بين الزوجين في أي من الحالات الآتية:
+1 - الطلاق.
+2 - الخلع.
+3 - فسخ عقد الزواج…»
+  - lesson l21.summary[5]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «التفريق بسبب حكم الشرع، ويقصد به: انحلال عقدة النكاح بين الزوجين من تلقاء نفسها، فلا تتوقف…»
+
+OK: no errors.

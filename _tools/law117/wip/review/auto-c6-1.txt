@@ -1,0 +1,21 @@
+== c6 الباب الثاني · الفصل الأول: النفقة (تتمة) (138–161)
+  l14 138–142 40min: summary 42, cards 17, objective 21 (tf 14 mcq 7 fill 0), essay 4, defs 7 — وجوب نفقة الزوجة، والأداء والإبراء والتقادم فيها، ونفقة المعتدة من طلاق
+  tables 2, night 5, defs 7
+  tf true/false: 7/7 · mcq answer positions [a=0..3]: 2 1 2 2 · mcq where the correct option is clearly the longest: 0/7 · fill 0
+
+WARNINGS (11):
+  - lesson l14.summary[4]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «للمطاوعة» لم تؤكدها قراءة (a «للمقطاوعة» · b «للقطاوعة» · c «للمقطاوعة»)؛ «في» لم تؤكدها قراءة (a «4» · b «∅» · c «4») in «فإن استعدادها للمطاوعة يعد هو التسليم الحكمي المذكور في هذه المادة»
+  - lesson l14.summary[10]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «2» · c «4») in «1 - لا يسقط حق الزوجة في النفقة إلا بالأداء أو الإبراء.
+2 - لا تسمع الدعوى بنفقة الزوجة عن…»
+  - lesson l14.summary[19]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «حملها» لم تُقرأ في موضعها in «1 - تجب النفقة للمعتدة من طلاق رجعي إلى حين انتهاء عدتها.
+2 - لا تجب النفقة للمعتدة البائن…»
+  - lesson l14.summary[21]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «شك» · c «2») in «فأما الطلاق الرجعي فهو: حل الزوج عقد الزواج بطلاق بما دون ثلاث طلقات ولم تتم الزوجة العدة،…»
+  - lesson l14.summary[22]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «العدة» لم تُقرأ في موضعها in «ويشمل ذلك: المطلقة بعد الدخول أو الخلوة الطلقة الأولى والثانية قبل انقضاء العدة»
+  - lesson l14.summary[29]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «لا» لم تؤكدها قراءة (a «ل» · b «له» · c «ل») in «ويعرّف بأنه: حل عقد الزواج بطلاق لا يملك الرجعة فيه إلا بعقد جديد»
+  - lesson l14.cards[10]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «للمطاوعة» لم تؤكدها قراءة (a «∅» · b «∅» · c «الشخصية») in «استعدادها للمطاوعة»
+  - lesson l14.cards[13]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «شك» · c «2») in «حل الزوج عقد الزواج بطلاق بما دون ثلاث طلقات ولم تتم الزوجة العدة، فللزوج مراجعتها مادامت …»
+  - lesson l14.cards[15]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «لا» لم تؤكدها قراءة (a «ل» · b «له» · c «ل») in «حل عقد الزواج بطلاق لا يملك الرجعة فيه إلا بعقد جديد»
+  - chapter.lessons[0].summary[40].x: looks like a date (dates are not in the syllabus): «أما المطلقة البائن، كبرى كانت بينونتها أو صغرى، فلا نفقة لها ولا سكنى، لحديث فاط»
+  - chapter.lessons[0].summary[41].items[1]: looks like a date (dates are not in the syllabus): «قوله ﷺ لفاطمة بنت قيس رضي الله عنها: «لا نفقة لك؛ إلا أن تكوني حاملاً» (أخرجه مس»
+
+OK: no errors.

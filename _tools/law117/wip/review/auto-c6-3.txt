@@ -1,0 +1,15 @@
+== c6 الباب الثاني · الفصل الأول: النفقة (تتمة) (149–155)
+  l16 149–155 40min: summary 34, cards 9, objective 20 (tf 15 mcq 5 fill 0), essay 5, defs 2 — نفقة الولد وأجرة الرضاع
+  tables 1, night 5, defs 2
+  tf true/false: 7/8 · mcq answer positions [a=0..3]: 1 2 1 1 · mcq where the correct option is clearly the longest: 0/5 · fill 0
+
+WARNINGS (6):
+  - lesson l16.summary[14]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «لك» · b «ل» · c «لك»)؛ «في» لم تؤكدها قراءة (a «4» · b «4» · c «4») in «في حال عدم إنفاق الأب الموسر أو غيابه ولم يكن له مال يمكن الإنفاق منه على الولد:
+- تنفق ال…»
+  - lesson l16.summary[19]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «فله» لم تؤكدها قراءة (a «غله» · b «غله» · c «غله») in «إذا امتنع من وجبت عليه النفقة... فأنفق عليها غير بنية الرجوع فله الرجوع»
+  - lesson l16.summary[22]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «مع مراعاة ما تقضي به المادة (التاسعة والخمسون) من هذا النظام: في حال وفاة الأب أو فقده أو …»
+  - lesson l16.summary[23]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «هو» لم تُقرأ في موضعها in «المفقود ويراد به الغائب المنقطع خبره، المجهول حاله، فلا يدرى أحيٌّ أم ميت هو»
+  - lesson l16.summary[24]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «يوفي» لم تؤكدها قراءة (a «يوك» · b «يوك» · c «يوك») in «والمعسر ويراد به اصطلاحاً: من لا مال له يوفي به ما وجب عليه أو بعضه من دين أو غيره»
+  - lesson l16.summary[29]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ش» · b «∅» · c «ش») in «يلتزم الأب بأجرة إرضاع ولده الصغير في الحولين إذا تعذر على الأم إرضاعه أو لم تعد زوجة للأب…»
+
+OK: no errors.

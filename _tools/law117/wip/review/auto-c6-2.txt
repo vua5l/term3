@@ -1,0 +1,16 @@
+== c6 الباب الثاني · الفصل الأول: النفقة (تتمة) (138–161)
+  l15 143–148 35min: summary 40, cards 11, objective 22 (tf 16 mcq 6 fill 0), essay 4, defs 2 — نفقة المعتدة من الوفاة، وسقوط نفقة الزوجة، والمسكن
+  tables 1, night 5, defs 2
+  tf true/false: 8/8 · mcq answer positions [a=0..3]: 1 2 2 1 · mcq where the correct option is clearly the longest: 0/6 · fill 0
+
+WARNINGS (8):
+  - lesson l15.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «∅» · c «2») in «1 - لا نفقة للمعتدة من الوفاة؛ إلا إذا كانت حاملًا، فتجب نفقتها في مال الحمل، حتى تضع حمله…»
+  - lesson l15.summary[23]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها؛ «في» لم تؤكدها قراءة (a «ك» · b «2» · c «ك») in «تسكن الزوجة مع زوجها في مسكن الزوجية المناسب، إلا اذا اشترطت في عقد الزواج خلاف ذلك»
+  - lesson l15.summary[27]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: بعد «1»: في القراءة الآلية «أحكام» وليست في المنقول؛ بعد «1»: في القراءة الآلية «الأسرة» وليست في المنقول؛ بعد «1»: في القراءة الآلية «نظام» وليست في المنقول؛ بعد «1»: في القراءة الآلية «الأحوال» وليست في المنقول؛ بعد «1»: في القراءة الآلية «الشخصية» وليست في المنقول … in «1 - للزوج أن يُسْكِنَ مع زوجته في بيت الزوجية: أبويه، وأولادَه من غيرها متى كان مُكلَّفًا …»
+  - lesson l15.summary[28]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «موفرا» لم تؤكدها قراءة (a «موهرا» · b «موكرا» · c «موهرا») in «وهو ما يفهم من الفقرة الثالثة التي أفادت: أن بيت الزوجية هو ما كان مملوكًا أو مستأجرًا أو …»
+  - lesson l15.summary[39]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ب» · b «∅» · c «ب») in «لا يحق للزوج أن يسكن مع زوجته: ضرة لها في مسكن واحد، إلا إذا رضيت بذلك، ويحق لها العدول مت…»
+  - chapter.lessons[0].summary[7].x: looks like a date (dates are not in the syllabus): «تعتد المتوفى عنها في المنزل الذي مات زوجها وهي فيه (الفقرة الثانية)، ولا تتحول ع»
+  - chapter.lessons[0].summary[15].x: looks like a date (dates are not in the syllabus): «ويؤكده حديث «إذا دعا الرجل امرأته إلى فراشه فأبت فبات غضبان عليها لعنتها الملائك»
+  - chapter.lessons[0].summary[24].x: looks like a date (dates are not in the syllabus): «فمن الواجبات التي تُلزم بها الزوجة أن تسكن مع زوجها في المسكن الشرعي المناسب الذ»
+
+OK: no errors.

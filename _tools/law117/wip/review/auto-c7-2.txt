@@ -1,0 +1,10 @@
+== c7 الباب الثاني · الفصل الثاني: النسب (163–179)
+  l19 170–173 25min: summary 21, cards 6, objective 16 (tf 8 mcq 8 fill 0), essay 3, defs 0 — فحص الحمض النووي، وإقرار المرأة بنسب الولد، وسماع دعوى نفي النسب
+  tables 0, night 4, defs 0
+  tf true/false: 4/4 · mcq answer positions [a=0..3]: 2 2 2 2 · mcq where the correct option is clearly the longest: 0/8 · fill 0
+
+WARNINGS (2):
+  - lesson l19.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ذ» · b «∅» · c «ذ»)؛ «في» لم تُقرأ في موضعها in «للمحكمة في الأحوال الاستثنائية، أو عند التنازع في إثبات نسب الولد، أو بناءً على طلب جهة مخ…»
+  - lesson l19.summary[14]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «2» · c «2»)؛ «في» لم تؤكدها قراءة (a «2» · b «∅» · c «2») in «إذا كان المقر امرأة فلا يثبت نسب الولد من زوجها الحالي أو السابق إلا بإقراره وفق الشروط ال…»
+
+OK: no errors.
