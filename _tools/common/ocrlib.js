@@ -212,6 +212,57 @@ function fit(T, O) {
   let hits = 0; al.res.forEach((r) => { if (HIT[r.t]) hits++; });
   return { win, al, hits };
 }
+/* يمدّ إطار الموضع إلى ما لم تعرفه القراءة من أول النص وآخره. القراءة الآلية لا تؤكد أكثر الأرقام، وقد لا تقرأ طرف السطر،
+   فيبقى ذلك خارج إطار الكلمات المعروفة فتقطعه القصاصة (رقم في آخر السطر، أو تتمة في السطر الذي يليه).
+   يُضمّ موضع ما قرأته القراءة بعد آخر كلمة معروفة (وقبل أولها) بعدد الكلمات المجهولة: هي إن أخطأت القراءة لفظها، أو ما بعدها إن لم تقرأها. فإن وقع في سطر آخر مُدّ سطر الكلمة المعروفة
+   إلى حافة المتن. وإن لم يُقرأ هناك شيء ضُمّ طرف سطرها والسطر المجاور كله. res مقابلة كلمات النص بنافذة win من القراءة rd. */
+function stretch(box, res, win, rd) {
+  const n = res.length;
+  let lead = 0, trail = 0;
+  while (lead < n && !HIT[res[lead].t]) lead++;
+  while (trail < n - lead && !HIT[res[n - 1 - trail].t]) trail++;
+  if (!lead && !trail) return box;
+  let first = null, last = null;
+  res.forEach((r) => { if (HIT[r.t] && r.o.length) { if (!first) first = win[r.o[0]]; last = win[r.o[r.o.length - 1]]; } });
+  if (!first) return box;
+  const hs = win.map((o) => o.box.h).sort((a, b) => a - b), lh = hs[hs.length >> 1];
+  const left = Math.min(...rd.lines.map((l) => l.x0)), right = Math.max(...rd.lines.map((l) => l.x1));
+  let x0 = box.x, y0 = box.y, x1 = box.x + box.w, y1 = box.y + box.h;
+  const add = (ax0, ay0, ax1, ay1) => { x0 = Math.min(x0, ax0); y0 = Math.min(y0, ay0); x1 = Math.max(x1, ax1); y1 = Math.max(y1, ay1); };
+  const side = (tok, count, dir) => {                        /* dir +1: ما بعد آخر كلمة معروفة · −1: ما قبل أولها */
+    const at = rd.toks.indexOf(tok), b = tok.box;
+    let seen = 0, other = false;
+    for (let k = 1; k <= Math.min(count, 12); k++) {
+      const o = rd.toks[at + dir * k];
+      if (!o || Math.abs(o.box.y - b.y) > 2.6 * lh) break;
+      if (o.box === b) { count++; continue; }                 /* كلمة أخرى من المربع نفسه */
+      add(o.box.x, o.box.y, o.box.x + o.box.w, o.box.y + o.box.h); seen++;
+      if (Math.abs(o.box.y - b.y) > 0.6 * lh) other = true;
+    }
+    if (other || !seen) { if (dir > 0) add(left, b.y, b.x, b.y + b.h); else add(b.x + b.w, b.y, right, b.y + b.h); }
+    if (!seen) { const d = Math.round(1.6 * lh); if (dir > 0) add(left, b.y, right, b.y + b.h + d); else add(left, b.y - d, right, b.y + b.h); }
+  };
+  if (trail) side(last, trail, 1);
+  if (lead) side(first, lead, -1);
+  x0 = Math.max(0, x0); y0 = Math.max(0, y0);
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+
+/* --- الأرقام المتصلة بشرطة مائلة (إحالة جزء وصفحة، تاريخ) ورسمها في سطر عربي --- */
+/* الملتصقة «A/B» تُرسم كما كُتبت، A يساراً وB يميناً. وإذا دخلت مسافة حول الشرطة انفصل الرقمان ورُتّبا من اليمين، فصار B يساراً.
+   يردّ لكل سلسلة: raw لفظها، وnums أرقامها بترتيب الكتابة، وvis أرقامها كما تُرسم من اليسار إلى اليمين. */
+function slashRefs(s) {
+  const out = [], t = L.toLatin(String(s || ''));
+  const re = /\d+(?:[ \t ]*\/[ \t ]*\d+)+/g;
+  let m;
+  while ((m = re.exec(t))) {
+    const parts = m[0].split(/([ \t ]*\/[ \t ]*)/), units = [[parts[0]]], vis = [];
+    for (let i = 1; i < parts.length; i += 2) { if (parts[i] === '/') units[units.length - 1].push(parts[i + 1]); else units.push([parts[i + 1]]); }
+    for (let u = units.length - 1; u >= 0; u--) units[u].forEach((x) => vis.push(x));
+    out.push({ raw: m[0], at: m.index, nums: parts.filter((_, i) => i % 2 === 0), vis });
+  }
+  return out;
+}
 /* كلمات T في صفحة p: تُقابل بكل قراءة لها. يردّ موضعها في الصورة box، وratio حصة ما وُجد منها، وhit لكل كلمة، وflags ما يُنبَّه إليه:
      dots   قراءةٌ قرأتها بنقاط أو همزات أخرى، ولو أكدتها غيرها
      glue   قراءةٌ قرأتها ملتصقة بأداة ليست في المنقول
@@ -232,7 +283,7 @@ function judge(S, work, T, p, lex) {
   fits[top].al.res.forEach((r) => { if (HIT[r.t]) r.o.forEach((j) => boxes.push(fits[top].win[j].box)); });
   if (!boxes.length) return null;
   const x0 = Math.min(...boxes.map((b) => b.x)), y0 = Math.min(...boxes.map((b) => b.y));
-  const box = { x: x0, y: y0, w: Math.max(...boxes.map((b) => b.x + b.w)) - x0, h: Math.max(...boxes.map((b) => b.y + b.h)) - y0 };
+  const box = stretch({ x: x0, y: y0, w: Math.max(...boxes.map((b) => b.x + b.w)) - x0, h: Math.max(...boxes.map((b) => b.y + b.h)) - y0 }, fits[top].al.res, fits[top].win, pg.R[top]);
   const read = (i) => live.map((x) => { const r = fits[x].al.res[i]; return pg.R[x].name + ' «' + (r.t === 'eq' ? T[i].w : r.f || '∅') + '»'; }).join(' · ');
   const flags = [];
   T.forEach((t, i) => {
@@ -318,4 +369,4 @@ function say(f) {
   return '«' + f.w + '» لم تؤكدها قراءة (' + f.read + ')';
 }
 
-module.exports = { clean, words, same, skel, kindOf, lev, near, readTsv, align, glueExtra, pageReadings, checkQuote, say, PARTICLES, L };
+module.exports = { clean, words, same, skel, kindOf, lev, near, readTsv, align, glueExtra, pageReadings, checkQuote, say, slashRefs, PARTICLES, L };

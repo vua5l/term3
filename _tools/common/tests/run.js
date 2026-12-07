@@ -473,6 +473,26 @@ test('quote check: an ellipsis splits the text, a text crossing to the next page
   must(/verbatim texts were not matched on page\(s\) not prepared in the work dir: \d+/.test(tool('validate.js', [ex, sample, '--pages', empty]).out), 'unprepared pages were not reported');
   must(tool('validate.js', [ex, sample, '--pages', path.join(COPY, 'nowhere')]).status === 2, 'a missing work dir was accepted');
 });
+/* صفحة لمدّ الإطار: نصوص في أطرافها أرقام لم تقرأها الآلة، في السطر نفسه أو في الذي يليه أو الذي قبله */
+const EDGE = ['ينظر بدائع الصنائع ثم روضة الطالبين وبعدها كلام آخر طويل', 'وهذا سطر ثان فيه كلام يتلو ما قبله إلى آخره ثم مغني المحتاج', 'تتمة في أول السطر الثالث وبعدها كلام', 'السطر الأخير من الصفحة ينتهي عند المغني'];
+['a', 'b'].forEach((r) => fs.writeFileSync(path.join(CW, 'p30.' + r + '.tsv'), fakeTsv(EDGE, r === 'a' ? 1 : 200 / 300)));
+test('quote check: what the machine readings did not know at either end of a text stays inside its box (a number at the end of a line, a tail on the next line, a head on the line before), and slash-joined numbers are drawn as a browser draws them', () => {
+  const box = (text) => { const r = quote('30', text); must(r.found, text + ': ' + r.why); return r.pieces[0].box; };
+  const base = box('روضة الطالبين');
+  let b = box('روضة الطالبين 8 6');
+  must(b.x < base.x - 100 && b.x + b.w === base.x + base.w && b.h === base.h, 'a number after the known words, on their line: ' + JSON.stringify(b));
+  b = box('3 21 روضة الطالبين');
+  must(b.x === base.x && b.x + b.w > base.x + base.w + 100 && b.h === base.h, 'a number before the known words: ' + JSON.stringify(b));
+  b = box('ثم مغني المحتاج 4 508');
+  must(b.y === 510 && b.y + b.h >= 672 && b.x <= 200 && b.x + b.w >= 2000, 'a tail that goes on to the next line: ' + JSON.stringify(b));
+  b = box('7 197 تتمة في أول السطر');
+  must(b.y <= 510 && b.y + b.h >= 672 && b.x + b.w >= 2000, 'a head that starts on the line before: ' + JSON.stringify(b));
+  b = box('ينتهي عند المغني 10 425');
+  must(b.y + b.h > 832 && b.x <= 200 && b.x + b.w >= 2000, 'a tail with nothing read after it: ' + JSON.stringify(b));
+  const d = (s) => ocr.slashRefs(s).map((r) => r.vis.join(' ')).join(' | ');
+  must(d('(3/21)') === '3 21' && d('(3/ 21)') === '21 3' && d('٣ /٢١') === '21 3' && d('12/5/1443') === '12 5 1443' && d('12 / 5 / 1443') === '1443 5 12' && d('1/2/ 3') === '3 1 2' && d('(125/13 – 126)') === '125 13' && d('ص 12') === '',
+    'how slash-joined numbers are drawn in an Arabic line');
+});
 test('scan check: a missing page, a repeated page, a faint page, a cropped page and a blank page are reported, and a clean scan passes', () => {
   const sw = path.join(COPY, 'scan'); fs.mkdirSync(sw);
   const AB = 'بتثجحخدذرزسشصضطظعغفقكلمنهوي', word = (i, len) => Array.from({ length: len }, (_, j) => AB[(i * (2 * j + 3) + 5 * j + i % 7) % AB.length]).join('');
@@ -534,6 +554,91 @@ else test('crops: every copied text is cut from its page at full resolution into
   must(zw <= 1560 && zw >= 600 && zh > 150 && !fs.readdirSync(out).some((f) => f.startsWith('.zoom')), 'zoomed crop ' + zw + 'x' + zh);
   return '3 spots in one sheet ' + w + 'x' + h + ', one zoomed alone ' + zw + 'x' + zh;
 });
+/* صفحة من عشرين سطراً لتقسيم المدققين والمدسوس وحصيلة الأحكام، ومادتها في مجلد لها مع ملحق فيه معيار مدققها */
+const P40 = ['كتاب', 'باب', 'فصل', 'مبحث', 'مطلب', 'فرع', 'شرط', 'ركن', 'حكم', 'قيد', 'عقد', 'بيع', 'رهن', 'وقف', 'صلح', 'هبة', 'قرض', 'دين', 'حق', 'ملك'].map((s, i) => 'وهذا ' + s + ' السطر رقمه ' + (i + 11) + ' ثم ينظر المغني ومعه شرح طويل يتلوه');
+const SUB2 = path.join(COPY, 'sub2'), CSUB2 = path.join(SUB2, 'law901.json'), OUT40 = path.join(COPY, 'crops40'), KEY40 = path.join(COPY, 'keys', 'b.key.json');
+const ids40 = (f) => Array.from(new Set((read(path.join(OUT40, f)).match(/^- \S+ · /gm) || []).map((m) => m.slice(2).split(' ')[0])));
+if (hasPil) {
+  fs.mkdirSync(SUB2);
+  fs.writeFileSync(CSUB2, JSON.stringify({ code: 'law901', name: 'مادة تجريبية', book: { title: 'ك', author: 'م', pdfOffset: 39 }, scan: TWO }));
+  fs.writeFileSync(path.join(SUB2, 'APPENDIX.md'), '# ملحق\n\n## معيار المدقق\nسطر للمنسّق لا يُنقل.\n- بند يخص هذا الكتاب.\n\n## غيره\n- بند من قسم آخر.\n');
+  ['a', 'b'].forEach((r) => fs.writeFileSync(path.join(CW, 'p40.' + r + '.tsv'), fakeTsv(P40, r === 'a' ? 1 : 200 / 300)));
+  fs.writeFileSync(path.join(COPY, 'boxes40.json'), JSON.stringify(fakeTsv(P40, 1).split('\n').filter((l) => l.startsWith('5\t')).map((l) => l.split('\t').slice(6, 10).map(Number))));
+  const mk = PY('import sys,json\nfrom PIL import Image,ImageDraw\nim=Image.new("L",(2480,3508),255)\nd=ImageDraw.Draw(im)\nfor x,y,w,h in json.load(open(sys.argv[1])): d.rectangle([x,y,x+w,y+h],fill=0)\nim.save(sys.argv[2]); im.save(sys.argv[3],resolution=300.0)', [path.join(COPY, 'boxes40.json'), path.join(CW, 'p40.png'), path.join(COPY, 'book40.pdf')]);
+  if (mk.status !== 0) throw new Error('could not draw the second test page: ' + mk.out);
+}
+if (!hasPil) skip('crops for several verifiers', 'the Python imaging library (Pillow) is not installed');
+else test('crops: each verifier gets his own index cut at a safe sheet, with the standard of his subject; planted errors are copies from another part of the sheets, their key kept outside; slash-joined numbers are spelled out as drawn; and a wide spot is zoomed whole', () => {
+  const lf = path.join(COPY, 'list40.txt');
+  fs.writeFileSync(lf, P40.map((ln, i) => '40 | ' + ln.split(' ').slice(0, 5).join(' ') + (i === 2 ? ' (3/ 21)' : i === 5 ? ' (7/197)' : '')).join('\n') + '\n');
+  must(tool('crops.js', [CSUB2, CW, OUT40, '--list', lf, '--seed', path.join(OUT40, 'key.json')]).status === 2, 'the key of the planted errors was accepted inside the crops dir');
+  const r = tool('crops.js', [CSUB2, CW, OUT40, '--list', lf, '--per', '2', '--seed', KEY40]);
+  must(r.status === 0 && /crops: 20 spot\(s\) in \d+ sheet\(s\)/.test(r.out) && /planted errors: \d+ \(/.test(r.out), r.out);
+  const known = JSON.parse(read(path.join(OUT40, 'crops.json'))), key = JSON.parse(read(KEY40)).seeds, seeds = Object.keys(key);
+  const files = fs.readdirSync(OUT40).filter((f) => /^index-\d+\.md$/.test(f)), who = {};
+  files.forEach((f) => ids40(f).forEach((id) => { (who[id] = who[id] || []).push(f); }));
+  must(files.length >= 2 && (r.out.match(/^ {2}verifier: /gm) || []).length === files.length, 'verifiers: ' + files.join(' ') + ' | ' + r.out);
+  must(Object.keys(known).every((id) => who[id] && who[id].length === 1), 'a spot is in no verifier\'s index, or in two: ' + Object.keys(known).filter((id) => !who[id] || who[id].length !== 1).join(' '));
+  must(seeds.length >= 2 && seeds.every((id) => known[id] && known[key[id].from] && known[id].text !== known[key[id].from].text && known[id].page === known[key[id].from].page && (key[id].to === '' || known[id].text.includes(key[id].to))), 'planted errors: ' + JSON.stringify(key));
+  must(seeds.some((id) => who[id][0] !== who[key[id].from][0]), 'no planted error sits with another verifier than its source');
+  const idx = read(path.join(OUT40, 'index.md')), one = read(path.join(OUT40, files[0]));
+  must(!fs.readdirSync(OUT40).some((f) => /key/.test(f)) && !/مدسوس|planted|seed/.test(idx + JSON.stringify(known)) && read(path.join(OUT40, 'verdicts.template.tsv')).trim().split('\n').length === 21 + seeds.length, 'the crops dir tells a planted error from a real spot');
+  must(/\(3\/ 21\)» — تُرسم أرقام الشرطة من اليسار إلى اليمين: 21 ثم 3/.test(idx) && /\(7\/197\)» — تُرسم أرقام الشرطة من اليسار إلى اليمين: 7 ثم 197/.test(idx), 'the index does not spell out how the numbers around a slash are drawn');
+  must(/وفي هذا الكتاب خاصة:\n- بند يخص هذا الكتاب\.\n/.test(one) && !/سطر للمنسّق|بند من قسم آخر/.test(one) && /صورك: sheet-001\.png إلى sheet-\d+\.png \(\d+ موضعاً\)\. وأحكامك في verdicts-001\.tsv\./.test(one), 'a verifier\'s index lacks the standard of its subject, or his own sheets');
+  must(known.q3.box.w > known.q2.box.w + 100, 'the numbers the readings did not know were left outside the box: ' + JSON.stringify(known.q3.box));
+  if (!hasPoppler) return files.length + ' verifiers, ' + seeds.length + ' planted (zoom NOT RUN: pdftoppm missing)';
+  const z = tool('crops.js', [CSUB2, CW, OUT40, '--zoom', path.join(COPY, 'book40.pdf'), 'q3']);
+  const zs = fs.readdirSync(OUT40).filter((f) => /^zoom-q3(-\d+)?\.png$/.test(f)).map((f) => pngSize(path.join(OUT40, f)));
+  must(z.status === 0 && zs.length >= 1 && zs.every(([a, c]) => a <= 1560 && a * c <= 1150000) && zs.reduce((s, x) => s + x[1], 0) > 500, 'a wide spot must be zoomed in pieces that cover all of it: ' + JSON.stringify(zs) + ' ' + z.out);
+  const zi = read(path.join(OUT40, 'index-zoom.md'));
+  must(/وأحكامك في verdicts-zoom\.tsv/.test(zi) && /## zoom-q3[^\n]*\n- q3 · ص 40 · «[^\n]*\(3\/ 21\)» — تُرسم أرقام الشرطة من اليسار إلى اليمين: 21 ثم 3/.test(zi) && /وفي هذا الكتاب خاصة:/.test(zi), 'the zoom round has no index of its own: ' + zi.slice(-300));
+  return files.length + ' verifiers, ' + seeds.length + ' planted, a wide spot zoomed in ' + zs.map((x) => x.join('x')).join(' + ');
+});
+if (!hasPil) skip('verdicts', 'needs the crops of the test before it');
+else test('verdicts: the tally names what is wrong, unclear or without a verdict; a planted error that was passed sends those sheets to another verifier; and a reference drawn the other way round in the content is caught', () => {
+  const key = JSON.parse(read(KEY40)).seeds, seeds = Object.keys(key), files = fs.readdirSync(OUT40).filter((f) => /^index-\d+\.md$/.test(f));
+  /* أحكام مصنوعة: say(id) يردّ الحكم وملاحظته، أو null ليُترك الموضع بلا حكم */
+  const write = (say) => files.forEach((f) => fs.writeFileSync(path.join(OUT40, f.replace('index-', 'verdicts-').replace('.md', '.tsv')),
+    ids40(f).map((id) => say(id)).filter(Boolean).map((x) => x.join('\t')).join('\n') + '\n'));
+  const usual = (id) => [id, seeds.includes(id) ? 'wrong' : id === 'q5' ? 'unclear' : 'ok', id === 'q5' ? 'كلمة «مطلب»' : ''];
+  const part = (name, x) => { const f = path.join(COPY, name); fs.writeFileSync(f, '(window.LAW901 = window.LAW901 || { chapters: [] }).chapters.push({ id: "c1", lessons: [{ id: "l1", summary: [{ t: "p", x: ' + JSON.stringify(x) + ', pg: "40" }] }] });\n'); return f; };
+  const go = (extra) => tool('verdicts.js', [CSUB2, OUT40, '--seed', KEY40].concat(extra || []));
+  write(usual);
+  let r = go(['--refs', part('c1-a.js', 'ينظر المغني (3/21) ثم (7/197) وكذلك (197/ 7) وأخيراً (9/99).')]);
+  must(r.status === 1 && /verdicts: 20 spot\(s\) · ok 19 · wrong 0 · unclear 1 · no verdict 0/.test(r.out) && new RegExp('PLANTED: ' + seeds.length + ' of ' + seeds.length + ' caught').test(r.out), r.out);
+  must(/UNCLEAR[^\n]*\n {2}q5 · p40 · كلمة «مطلب»\n {2}node _tools\/common\/crops\.js .* --zoom <book\.pdf> q5\n/.test(r.out), 'the unclear spot and the command that zooms on it: ' + r.out);
+  must(/refs in the content: 4 · to look at: 2/.test(r.out) && /REVERSED {3}l1\.summary\[0\]\.x «…[^\n]*\(3\/21» ⇐ q3 p40 «3\/ 21» \(ok\): drawn 21 then 3 from the left, the content draws 3 then 21/.test(r.out) && /NOLIST {5}l1[^\n]*9\/99»/.test(r.out), 'references: ' + r.out);
+  const kept = read(path.join(OUT40, 'verdicts.tsv'));
+  must(/^q5\tunclear\tكلمة «مطلب»$/m.test(kept) && kept.trim().split('\n').length === 21 && !seeds.some((id) => new RegExp('^' + id + '\t', 'm').test(kept)), 'the kept verdicts hold the real spots only');
+  fs.writeFileSync(path.join(OUT40, 'verdicts-zoom.tsv'), 'q5\tok\t\n');
+  r = go(['--refs', part('c1-b.js', 'ينظر المغني (3/ 21) ثم (7/197) وكذلك (197/ 7).')]);
+  must(r.status === 0 && /after the zoom pass: ok 20 · wrong 0 · unclear 0/.test(r.out) && /refs in the content: 3 · to look at: 0/.test(r.out) && !/UNCLEAR/.test(r.out), 'a clean batch after the zoom pass: ' + r.out);
+  write((id) => (id === seeds[0] ? [id, 'ok', ''] : usual(id)));
+  r = go();
+  must(r.status === 1 && new RegExp('PLANTED: ' + (seeds.length - 1) + ' of ' + seeds.length + ' caught · MISSED 1').test(r.out) && new RegExp('MISSED ' + seeds[0] + ' \\(' + key[seeds[0]].kind + ': .* give sheet-\\d+\\.png … sheet-\\d+\\.png to another verifier').test(r.out), 'a planted error that was passed: ' + r.out);
+  write((id) => (id === 'q8' ? null : usual(id)));
+  r = go();
+  must(r.status === 1 && /no verdict 1/.test(r.out) && /NO VERDICT \(1\):\n {2}q8 · sheet-\d+\.png/.test(r.out), 'a spot without a verdict: ' + r.out);
+  /* سطر حُكم عليه wrong: إحالته في المحتوى تبقى معلّقة حتى تُقابل مصحَّحةً في جولة تصحيح (--also) */
+  write((id) => (id === 'q3' ? [id, 'wrong', 'في الصورة (21/3) بلا مسافة'] : usual(id)));
+  const fixed = part('c1-c.js', 'ينظر المغني (21/3) ثم (7/197).');
+  r = go(['--refs', fixed]);
+  must(r.status === 1 && /WRONG[^\n]*\n {2}q3 · p40 · في الصورة \(21\/3\) بلا مسافة/.test(r.out) && /LISTWRONG {2}l1[^\n]*\(21\/3» ⇐ q3 p40 «3\/ 21» \(wrong\) :: في الصورة/.test(r.out), 'a reference whose line was judged wrong: ' + r.out);
+  /* وسطر حُكم عليه wrong لأن رسمه معكوس: إن كُتب في المحتوى كما وصف المدقق الصورة عُدّ مصحَّحاً، وإن بقي على رسم السطر بقي معلّقاً */
+  write((id) => (id === 'q6' ? [id, 'wrong', 'في الصورة (197/7): 197 يساراً و7 يميناً'] : usual(id)));
+  r = go(['--refs', part('c1-d.js', 'ينظر المغني (197/7).')]);
+  must(r.status === 0 && /refs in the content: 1 · corrected as the verifier described the image: 1 · to look at: 0/.test(r.out), 'a reference corrected as the verifier described: ' + r.out);
+  r = go(['--refs', part('c1-e.js', 'ينظر المغني (7/197).')]);
+  must(r.status === 1 && /LISTWRONG {2}l1[^\n]*\(7\/197» ⇐ q6 p40 «7\/197» \(wrong\)/.test(r.out), 'a reference left as its wrong line: ' + r.out);
+  write((id) => (id === 'q3' ? [id, 'wrong', 'في الصورة (21/3) بلا مسافة'] : usual(id)));
+  const out2 = path.join(COPY, 'crops41'), lf2 = path.join(COPY, 'list41.txt');
+  fs.writeFileSync(lf2, '40 | وهذا فصل السطر رقمه 13 (21/3)\n');
+  must(tool('crops.js', [CSUB2, CW, out2, '--list', lf2]).status === 0, 'the correction round was not cut');
+  fs.writeFileSync(path.join(out2, 'verdicts-001.tsv'), 'q1\tok\t\n');
+  r = go(['--refs', fixed, '--also', out2]);
+  must(r.status === 0 && /refs in the content: 2 · to look at: 0/.test(r.out), 'a corrected reference verified in a second round: ' + r.out);
+  return seeds.length + ' planted, all told apart from the real spots';
+});
 const langs = run('tesseract', ['--list-langs']);
 if (!hasPil || !hasPoppler || langs.status === null || !/^eng$/m.test(langs.out)) skip('page preparation', 'needs pdftoppm, tesseract with eng, and Pillow');
 else test('page preparation: pages are drawn by their book numbers and read with both settings, a rerun does nothing, a line is located in the readings, and the pages are also written as one pdf', () => {
@@ -579,6 +684,29 @@ else LEGACY.forEach((code) => test(code + ': gate with the browser passes on one
   const a = run('node', [path.join(T, 'gate.js'), code, '--check', '--lessons', '1-1', '--full'], { timeout: 600000 });
   must(a.status === 0 && /browser\s+OK/.test(a.out) && /run check OK/.test(a.out) && /two devices OK/.test(a.out), a.out.slice(-500));
 }));
+/* قاعدة الأرقام المتصلة بشرطة مائلة تقوم عليها تعليمات الباني وفهرس المدقق وفحص الإحالات: تُقابل هنا بما يرسمه متصفح حقيقي */
+if (!FAST) test('refs: a real browser draws slash-joined numbers in an Arabic line as the tools say', () => {
+  const f = path.join(TMP, 'draw.js');
+  fs.writeFileSync(f, `const { chromium } = require('playwright'); const ocr = require(${JSON.stringify(path.join(T, 'ocrlib'))});
+const cases = ['ينظر المغني (3/21) ثم', 'ينظر المغني (3/ 21) ثم', 'ينظر المغني (3 /21) ثم', 'صدر في 12/5/1443 هـ', 'صدر في 12 / 5 / 1443 هـ', 'ينظر (1/2/ 3) ثم', 'ينظر (1/ 2/3) ثم', 'ينظر (٣/ ٢١) ثم', 'ينظر 7/197. ثم', '3/ 21 ثم'];
+(async () => {
+  let b; try { b = await chromium.launch(); } catch (e) { b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] }); }
+  const p = await b.newPage(); await p.setContent('<html dir="rtl" lang="ar"><body style="font: 20px sans-serif; width: 900px"></body></html>');
+  const bad = [];
+  for (const text of cases) for (const r of ocr.slashRefs(text)) {
+    const xs = await p.evaluate(([text, at, len]) => { const el = document.createElement('p'); el.textContent = text; document.body.appendChild(el); const node = el.firstChild, out = [], re = /[0-9٠-٩]+/g, raw = text.substr(at, len); let m;
+      while ((m = re.exec(raw))) { const g = document.createRange(); g.setStart(node, at + m.index); g.setEnd(node, at + m.index + m[0].length); out.push([m[0], g.getBoundingClientRect().left]); } return out; }, [text, r.at, r.raw.length]);
+    const seen = xs.sort((a, c) => a[1] - c[1]).map((x) => x[0].replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))).join(',');
+    if (seen !== r.vis.join(',')) bad.push(text + ': browser ' + seen + ', tools ' + r.vis.join(','));
+  }
+  await b.close(); console.log(bad.length ? 'DIFFERENT: ' + bad.join(' | ') : 'SAME ' + cases.length);
+})().catch((e) => { console.log('ERROR ' + String(e).slice(0, 300)); process.exit(1); });
+`);
+  const r = run('node', [f], { timeout: 120000 });
+  if (/Cannot find module 'playwright'/.test(r.out)) return 'NOT RUN: playwright is not installed';
+  must(r.status === 0 && /^SAME \d+/m.test(r.out), r.out.slice(-600));
+  return r.out.trim();
+});
 
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log(results.join('\n'));
