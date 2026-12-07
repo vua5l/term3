@@ -1,0 +1,18 @@
+== c9 الباب الثالث · الفصل الثاني: الطلاق (202–208)
+  l25 202–208 35min: summary 41, cards 11, objective 30 (tf 16 mcq 14 fill 0), essay 3, defs 3 — الوكالة في الطلاق، وأنواع الطلاق، والطلاق الرجعي
+  tables 2, night 5, defs 3
+  tf true/false: 8/8 · mcq answer positions [a=0..3]: 3 4 3 4 · mcq where the correct option is clearly the longest: 0/14 · fill 0
+
+WARNINGS (7):
+  - lesson l25.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «2» · c «2»)؛ «الطلاق» لم تُقرأ في موضعها in «1 - يصح توكيل الزوج غيره ذكرًا كان أو أنثى بالتطليق.
+2 - لا يقبل قول الزوج في الرجوع عن ال…»
+  - lesson l25.summary[4]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: بعد «تصرفه»: في القراءة الآلية «بذ» وليست في المنقول in «من صحَّ تصرُّفه في شيء تدخُلُه النِّيابةُ صحَّتْ وكالتُه فيه»
+  - lesson l25.summary[13]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «∅» · c «4») in «الطلاق نوعان هما:
+1 - طلاق رجعي لا يُنهي عقد الزواج إلا بانقضاء العدة.
+2 - طلاق بائن يُنهي…»
+  - lesson l25.summary[17]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «د» · c «2») in «أما الطلاق الرجعي: فهو الذي يملك الزوج بعده إعادة المطلقة إلى الزوجية من غير حاجة إلى عقد …»
+  - lesson l25.cards[8]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «د» · c «2») in «الذي يملك الزوج بعده إعادة المطلقة إلى الزوجية من غير حاجة إلى عقد جديد ما دامت في العدة، …»
+  - chapter.lessons[0].summary[3].x: looks like a date (dates are not in the syllabus): «يُستدل لجواز التوكيل بقاعدة (الأشباه والنظائر للتاج السبكي 461/1، وموسوعة القواع»
+  - chapter.lessons[0].summary[33].x: looks like a date (dates are not in the syllabus): «فالمعتبر نكاح الرغبة؛ ومن نكحها حيلةً ليحلّها للأول فهو «تيس مستعار» كما سماه ال»
+
+OK: no errors.

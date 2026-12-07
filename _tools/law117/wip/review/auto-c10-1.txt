@@ -1,0 +1,9 @@
+== c10 الباب الثالث · الفصل الثالث: الخلع (217–221)
+  l28 217–221 28min: summary 46, cards 12, objective 27 (tf 16 mcq 11 fill 0), essay 3, defs 3 — تعريف الخلع، والتراضي على إنهاء عقد الزواج
+  tables 3, night 5, defs 3
+  tf true/false: 8/8 · mcq answer positions [a=0..3]: 3 2 3 3 · mcq where the correct option is clearly the longest: 0/11 · fill 0
+
+WARNINGS (1):
+  - lesson l28.cards[9]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «فراق»: قُرئت ملتصقة بـ«هو» وليست في المنقول (a «هوفراق» · b «فراق» · c «فراق») in «فراق بين الزوجين بطلب الزوجة وموافقة الزوج مقابل عوض تبذله الزوجة أو غيرها»
+
+OK: no errors.

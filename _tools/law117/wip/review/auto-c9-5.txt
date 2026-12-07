@@ -1,0 +1,22 @@
+== c9 الباب الثالث · الفصل الثاني: الطلاق (208–216)
+  l26 208–211 24min: summary 24, cards 7, objective 21 (tf 13 mcq 8 fill 0), essay 2, defs 2 — الرجعة في الطلاق، وألفاظها ووسائلها، والتنجيز والاشتراط فيها
+  l27 212–216 32min: summary 37, cards 6, objective 22 (tf 14 mcq 8 fill 0), essay 3, defs 1 — توثيق الطلاق وآثار عدمه، وتوثيق المراجعة، وقول الزوجة في الطلاق والمراجعة وانقضاء العدة
+  tables 1, night 9, defs 3
+  tf true/false: 14/13 · mcq answer positions [a=0..3]: 4 4 4 4 · mcq where the correct option is clearly the longest: 0/16 · fill 0
+
+WARNINGS (11):
+  - lesson l26.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: بعد «يسقط»: في القراءة الآلية «الشرح» وليست في المنقول؛ بعد «يسقط»: في القراءة الآلية «هذه» وليست في المنقول؛ بعد «يسقط»: في القراءة الآلية «المادة» وليست في المنقول؛ بعد «يسقط»: في القراءة الآلية «تتكلم» وليست في المنقول in «إذا طلق الزوج زوجته طلاقًا رجعيًّا فله مراجعتها ما لم تنته العدة، ولا يسقط حق المراجعة بال…»
+  - lesson l26.summary[12]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: بعد «المفهومة»: في القراءة الآلية «سه» وليست في المنقول؛ «في» لم تؤكدها قراءة (a «ذخ» · b «4» · c «ذخ») in «تصح المراجعة باللفظ الصريح، نطقًا أو كتابةً، وعند العجز عنهما فبالإشارة المفهومة.
+- ويُعدُ…»
+  - lesson l27.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «4» · c «∅»)؛ «الطلاق» لم تُقرأ في موضعها in «يجب على الزوج أن يوثق الطلاق أمام الجهة المختصة وفق الإجراءات المنظمة لذلك.
+وذلك خلال مدة …»
+  - lesson l27.summary[4]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «0» · b «ك» · c «0») in «إذا لم يوثق الزوج الطلاق على النحو الوارد في المادة (التسعين) من هذا النظام، ولم تعلم المر…»
+  - lesson l27.summary[10]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «∅» · c «4»)؛ «فلا» لم تؤكدها قراءة (a «غلا» · b «غلا» · c «غلا») in «1 - يجب على الزوج في الطلاق الرجعي توثيق المراجعة، وفقًا للإجراءات المنظمة لذلك خلال مدة أ…»
+  - lesson l27.summary[16]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «2» · b «∅» · c «2») in «توثق الرجعة، وتعلم بها الزوجة في الحال»
+  - lesson l27.summary[22]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «إذا رغب الزوج في إرجاع زوجته المطلقة طلاقًا رجعيًّا: أشهد على ذلك عدلين، ويقومان بإخبار ال…»
+  - lesson l27.summary[26]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ي» · b «4» · c «ي») in «لا يقبل قول الزوجة في دعوى الطلاق والمراجعة إلا ببينة»
+  - lesson l27.summary[31]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «4» · c «4») in «يقبل قول الزوجة في انقضاء عدة الطلاق قبل المراجعة إذا كانت المدة تتحمل انقضاء العدة فيها ع…»
+  - chapter.lessons[0].summary[5].items[1]: looks like a date (dates are not in the syllabus): «السنة: قوله ﷺ في قضية ابن عمر: «مره فليراجعها» (أخرجه البخاري 5251)، وأنه ﷺ طلّق»
+  - chapter.lessons[1].summary[28].x: looks like a date (dates are not in the syllabus): «ويثبت الطلاق هنا بشهادة رجلين، أو بشهادة تقيمها الزوجة ونكول الزوج عن اليمين؛ وف»
+
+OK: no errors.
