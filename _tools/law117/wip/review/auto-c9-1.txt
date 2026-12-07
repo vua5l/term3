@@ -1,5 +1,5 @@
 == c9 الباب الثالث · الفصل الثاني: الطلاق (185–189)
-  l22 185–189 30min: summary 31, cards 6, objective 14 (tf 8 mcq 6 fill 0), essay 4, defs 2 — تعريف الطلاق
+  l22 185–189 30min: summary 31, cards 8, objective 14 (tf 8 mcq 6 fill 0), essay 4, defs 2 — تعريف الطلاق
   tables 2, night 5, defs 2
   tf true/false: 4/4 · mcq answer positions [a=0..3]: 1 2 2 1 · mcq where the correct option is clearly the longest: 0/6 · fill 0
 

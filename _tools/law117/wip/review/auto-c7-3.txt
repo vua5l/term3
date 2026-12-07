@@ -1,11 +1,13 @@
 == c7 الباب الثاني · الفصل الثاني: النسب (163–179)
-  l20 173–179 35min: summary 40, cards 7, objective 22 (tf 12 mcq 10 fill 0), essay 4, defs 2 — اللعان: شروطه وكيفيته وآثاره
+  l20 173–179 35min: summary 41, cards 9, objective 22 (tf 12 mcq 10 fill 0), essay 4, defs 2 — اللعان: شروطه وكيفيته وآثاره
   tables 3, night 5, defs 2
   tf true/false: 6/6 · mcq answer positions [a=0..3]: 2 2 3 3 · mcq where the correct option is clearly the longest: 0/10 · fill 0
 
-WARNINGS (3):
+WARNINGS (4):
   - lesson l20.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ل» · b «لذ» · c «ل»)؛ «في» لم تؤكدها قراءة (a «4» · b «4» · c «4») in «في الأحوال التي يثبت فيها نسب الولد بالولادة في عقد الزواج، فليس للرجل أن ينفيَ نسبَ الولد…»
-  - chapter.lessons[0].summary[31].x: looks like a date (dates are not in the syllabus): «ومن السنة ما اتفق عليه الشيخان عن ابن عمر رضي الله عنهما (أخرجه مسلم (1493)): سُ»
+  - lesson l20.summary[4]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: بعد «والإبعاد»: في القراءة الآلية «واللعان» وليست في المنقول؛ بعد «والإبعاد»: في القراءة الآلية «الاصطلاح» وليست في المنقول؛ «في» لم تؤكدها قراءة (a «4» · b «2» · c «4») in «مصدر لاعن يلاعن بمعنى دعا باللعنة، واللعنة: الطرد والإبعاد
+شهادات مؤكدات بأيمان من زوجين، …»
+  - chapter.lessons[0].summary[32].x: looks like a date (dates are not in the syllabus): «ومن السنة ما اتفق عليه الشيخان عن ابن عمر رضي الله عنهما (أخرجه مسلم (1493)): سُ»
   - chapter.lessons[0].essay[2].points[4].x: looks like a date (dates are not in the syllabus): «الدليل من الكتاب: آيات اللعان (النور: 6–9)؛ ومن السنة: حديث ابن عمر المتفق عليه »
 
 OK: no errors.
