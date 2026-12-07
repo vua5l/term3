@@ -280,7 +280,7 @@
    "n": 2,
    "kind": "content",
    "range": "15-18",
-   "state": "planned",
+   "state": "published",
    "usage": {
     "before": 22,
     "after": null
@@ -289,6 +289,10 @@
     {
      "state": "planned",
      "date": "2026-12-06"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-07"
     }
    ],
    "file": "c6",
@@ -298,7 +302,7 @@
    "n": 3,
    "kind": "content",
    "range": "19-23",
-   "state": "planned",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -307,6 +311,10 @@
     {
      "state": "planned",
      "date": "2026-12-06"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-07"
     }
    ],
    "file": "c7",
@@ -316,7 +324,7 @@
    "n": 4,
    "kind": "content",
    "range": "24-28",
-   "state": "planned",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -325,9 +333,14 @@
     {
      "state": "planned",
      "date": "2026-12-07"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-07"
     }
    ],
-   "file": "c9"
+   "file": "c9",
+   "note": "نُشرت في 7 ديسمبر. بُنيت l26–l28 وقوبل منقول الدفعة كلها بالقصاصات (325 موضعاً، وأُعيدت 51 إحالة إلى رسمها المرئي). جيمني 48 بنداً: أُصلح 29 ورُدّ 12 وأُسقط 4 وسقط 3 بإعادة الكتابة. ومراجعو الصور (أربعة): 24 بنداً أُصلحت كلها. ومعها 21 إحالة منشورة في l15 وl22 وl23. والسجل في ملفات المشروع: مراجعة-الدفعة-4. ونسبة الاستخدام لم تُسجّل."
   }
  ]
 }
