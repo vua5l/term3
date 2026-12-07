@@ -592,7 +592,7 @@
    "n": 8,
    "kind": "content",
    "range": "52-55",
-   "state": "reviewed",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -605,6 +605,10 @@
     {
      "state": "reviewed",
      "date": "2026-12-07"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-08"
     }
    ],
    "file": "c12",
