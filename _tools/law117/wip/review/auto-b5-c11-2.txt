@@ -1,0 +1,13 @@
+== c11 الباب الثالث · الفصل الرابع: فسخ عقد الزواج (234–244)
+  l31 234–238 30min: summary 37, cards 11, objective 21 (tf 16 mcq 5 fill 0), essay 3, defs 2 — الفسخ لعدم أداء المهر، ولعدم الإنفاق، وللإضرار بالزوجة
+  l32 238–244 33min: summary 36, cards 10, objective 28 (tf 22 mcq 6 fill 0), essay 3, defs 0 — التحكيم بين الزوجين، وعمل الحكمين، وحكمهما بالتفريق
+  tables 3, night 8, defs 2
+  tf true/false: 19/19 · mcq answer positions [a=0..3]: 2 3 3 3 · mcq where the correct option is clearly the longest: 0/11 · fill 0
+
+WARNINGS (4):
+  - lesson l31.summary[1]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «تم» بنقاط أو همزات أخرى في قراءة (a «ثم» · b «تم» · c «ثم»)؛ «في» لم تؤكدها قراءة (a «بذ» · b «بخ» · c «بذ») in «1 - تفسخ المحكمة عقد زواج الزوجة التي لم يتم الدخول بها، بناء على طلبها لعدم أداء الزوج مه…»
+  - lesson l31.summary[29]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «وقد حددت المادة معيارًا للضرر المذكور في هذه المادة، وأنه الضرر الذي يصيب أحد الزوجين، ويت…»
+  - lesson l32.summary[12]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «ب» · b «ب» · c «ب») in «يستمع الحكمان إلى الزوجين ويتقصيان أسباب الشقاق، ويبذلان الجهد للإصلاح بينهما، ولا يؤثر في…»
+  - lesson l32.summary[16]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «وفي» لم تؤكدها قراءة (a «وي» · b «وك» · c «وي»)؛ «في» لم تؤكدها قراءة (a «ب» · b «ف» · c «ب»)؛ «استندا» لم تؤكدها قراءة (a «استند» · b «استمد» · c «استند») in «إذا عجز الحَكَمان عن الإصلاح بين الزوجين، قرَّرا ما يَريانه من التفريق بينهما بعوض أو دونه…»
+
+OK: no errors.

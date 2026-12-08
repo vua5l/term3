@@ -1,0 +1,13 @@
+== c10 الباب الثالث · الفصل الثالث: الخلع (222–227)
+  l29 222–227 33min: summary 46, cards 11, objective 31 (tf 21 mcq 10 fill 0), essay 4, defs 2 — ألفاظ الخلع وآثاره، واعتبار الوقت فيه، وعوضه، وتوثيقه
+  tables 3, night 5, defs 2
+  tf true/false: 11/10 · mcq answer positions [a=0..3]: 2 3 3 2 · mcq where the correct option is clearly the longest: 0/10 · fill 0
+
+WARNINGS (4):
+  - lesson l29.summary[14]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «∅» · c «4») in «يقع الخلع في أي حالٍ كانت عليه الزوجة، بما في ذلك حال حيضها، ونفاسها، والطهر الذي جامعها ز…»
+  - lesson l29.summary[18]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «خلعا» لم تؤكدها قراءة (a «خلماء» · b «خلماء» · c «خلماء») in «لا يقع الخلع إذا كان بغير عوض، فإذا خالع الزوج زوجته بلا عوض فلا يعد خلعًا، وتطبق أحكام ال…»
+  - lesson l29.summary[21]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «كل ما صح اعتباره مالًا صح أن يكون عوضًا في الخلع.
+- ولا يجوز أن يكون العوض إسقاط أي حق من …»
+  - lesson l29.summary[25]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تُقرأ في موضعها in «فالمال في القانون: هو كل ذي قيمة مالية»
+
+OK: no errors.

@@ -1,0 +1,27 @@
+== c11 الباب الثالث · الفصل الرابع: فسخ عقد الزواج (229–234)
+  l30 229–234 30min: summary 37, cards 17, objective 30 (tf 18 mcq 12 fill 0), essay 4, defs 6 — التفريق بالحكم القضائي، وفسخ عقد الزواج لعلة
+  tables 2, night 4, defs 6
+  tf true/false: 9/9 · mcq answer positions [a=0..3]: 3 3 3 3 · mcq where the correct option is clearly the longest: 0/12 · fill 0
+
+WARNINGS (18):
+  - lesson l30.summary[4]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «∅» · c «4») in «والضابط له أن: كل فرقة في زواج صحيح أو فاسد - غير لعان ونكاح باطل - بحكم القاضي، فهو فسخ»
+  - lesson l30.summary[11]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «عالما» لم تؤكدها قراءة (a «خعانا» · b «عاما» · c «عاما»)؛ «في» لم تؤكدها قراءة (a «4» · b «∅» · c «4») in «1 - لكلٍّ من الزوجين طلبُ فسخ عقدِ الزواج لعِلَّة مُضرّة في الآخر أو مُنفِّرة تمنع المعاشر…»
+  - lesson l30.summary[15]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «لقلنا» لم تؤكدها قراءة (a «لقانا» · b «لقانا» · c «لقانا») in «ولو أردنا جعلَ ضابطٍ لهذه العيوب لَقُلنا: إنه كل عيب ينفر الزوج الآخر منه، أو يتضرر به، أو…»
+  - lesson l30.summary[19]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «قطع» لم تؤكدها قراءة (a «وهوقطع» · b «وهوقطع» · c «وهوقطع») in «قطع الذكر»
+  - lesson l30.summary[20]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «عظم» لم تؤكدها قراءة (a «وهوعظم» · b «وهوعظم» · c «وهوعظم») in «عظمٌ يسدُّ فتحة الفرج للمرأة»
+  - lesson l30.summary[33]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: بعد «إذا»: في القراءة الآلية «تم» وليست في المنقول؛ «في» لم تؤكدها قراءة (a «ب» · b «لعلة» · c «ب»)؛ بعد «لعلة»: في القراءة الآلية «بعد» وليست في المنقول؛ بعد «لعلة»: في القراءة الآلية «إذا» وليست في المنقول؛ «في» لم تُقرأ في موضعها … in «إذا فسخ عقد الزواج لعلة في أحد الزوجين، فعلى المحكمة أن تقرر ما يأتي:
+1 - إذا كانت العلة ح…»
+  - lesson l30.cards[12]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «4» · b «∅» · c «4») in «كل فرقة في زواج صحيح أو فاسد - غير لعان ونكاح باطل - بحكم القاضي،»
+  - lesson l30.cards[14]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «قطع» لم تؤكدها قراءة (a «وهوقطع» · b «وهوقطع» · c «وهوقطع») in «قطع الذكر»
+  - lesson l30.cards[15]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «عظم» لم تؤكدها قراءة (a «وهوعظم» · b «وهوعظم» · c «وهوعظم») in «عظمٌ يسدُّ فتحة الفرج للمرأة»
+  - chapter.lessons[0].summary[18].items[1]: looks like a date (dates are not in the syllabus): «أو: علة جنسية؛ كالجبِّ (...)، أو قطع الأنثيين، أو قطع الحشفة، أو كالاعتراض وهو ع»
+  - chapter.lessons[0].summary[20].label: looks like a date (dates are not in the syllabus): «تفسير القرن»
+  - chapter.lessons[0].summary[20].def.term: looks like a date (dates are not in the syllabus): «القرن»
+  - chapter.lessons[0].cards[4].items[1]: looks like a date (dates are not in the syllabus): «جنسية: كالجب، وقطع الأنثيين، وقطع الحشفة، والاعتراض، والقرن، والرتق»
+  - chapter.lessons[0].cards[15].front: looks like a date (dates are not in the syllabus): «القرن»
+  - chapter.lessons[0].objective[14].why: looks like a date (dates are not in the syllabus): «الجنون مثال العلة العقلية؛ والعلة الجنسية كالجب وقطع الأنثيين وقطع الحشفة والاعت»
+  - chapter.lessons[0].objective[15].opts[0]: looks like a date (dates are not in the syllabus): «القرن»
+  - chapter.lessons[0].objective[15].why: looks like a date (dates are not in the syllabus): «فسّر الشرح القرن بأنه «عظمٌ يسدُّ فتحة الفرج للمرأة»، وهو من العلل الجنسية.»
+  - chapter.lessons[0].essay[2].points[3].x: looks like a date (dates are not in the syllabus): «أقسامها ثلاثة: جسدية كالجذام والبرص، وجنسية كالجب وقطع الأنثيين وقطع الحشفة والا»
+
+OK: no errors.

@@ -1,0 +1,14 @@
+== c11 الباب الثالث · الفصل الرابع: فسخ عقد الزواج (244–250)
+  l33 244–250 38min: summary 47, cards 15, objective 32 (tf 20 mcq 12 fill 0), essay 4, defs 3 — الفسخ قبل الدخول، والإيلاء، وغياب الزوج وفقده
+  tables 2, night 5, defs 3
+  tf true/false: 10/10 · mcq answer positions [a=0..3]: 3 3 3 3 · mcq where the correct option is clearly the longest: 0/12 · fill 0
+
+WARNINGS (5):
+  - lesson l33.summary[13]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «في» لم تؤكدها قراءة (a «يد» · b «∅» · c «يد») in «على المحكمة أن تفسخ عقد الزواج بناء على طلب الزوجة في الحالتين الآتيتين:
+1 - إذا حلف زوجُه…»
+  - lesson l33.summary[16]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «الوطء» لم تؤكدها قراءة (a «الوطم» · b «الوطم» · c «الوطم») in «والإيلاء: هو حَلِفُ زوج يمكنه الوطءُ، بالله أو صفة من صفاته على ترك وطء زوجته في قبلها أبد…»
+  - lesson l33.summary[38]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «الغيبة» لم تؤكدها قراءة (a «الفيبة» · b «الفيبة» · c «الفيبة»)؛ «ولو» لم تؤكدها قراءة (a «وو» · b «وئو» · c «وو») in «ما لم تكن الغيبة بسبب عمل، للزوجة طلب فسخ عقد الزواج بسبب غياب زوجها المعروف موطنه أو محل …»
+  - lesson l33.summary[44]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: بعد «يعرف»: في القراءة الآلية «ينعن» وليست في المنقول؛ بعد «يعرف»: في القراءة الآلية «مر» وليست في المنقول؛ «بفسخ» بنقاط أو همزات أخرى في قراءة (a «بفسخ» · b «يفسخ» · c «بفسخ») in «للزوجة طلب فسخ عقد الزواج بسبب فقد زوجها أو غيابه إذا كان لا يُعرَف موطنُه ولا محلُّ إقامت…»
+  - lesson l33.cards[12]: verbatim text differs from the machine readings (a first screen, not a verdict) -> look at the page image again: «الوطء» لم تؤكدها قراءة (a «الوطم» · b «الوطم» · c «الوطم») in «حَلِفُ زوج يمكنه الوطءُ، بالله أو صفة من صفاته على ترك وطء زوجته في قبلها أبدًا أو أكثر من…»
+
+OK: no errors.
