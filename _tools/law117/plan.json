@@ -346,7 +346,7 @@
    "n": 5,
    "kind": "content",
    "range": "29-33",
-   "state": "planned",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -354,6 +354,10 @@
    "log": [
     {
      "state": "planned",
+     "date": "2026-12-08"
+    },
+    {
+     "state": "published",
      "date": "2026-12-08"
     }
    ],
