@@ -192,7 +192,7 @@
    "n": 3,
    "kind": "content",
    "range": "20-25",
-   "state": "planned",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -201,16 +201,20 @@
     {
      "state": "planned",
      "date": "2026-12-13"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-14"
     }
    ],
    "file": "c7",
-   "note": "تُبنى مع الدفعة 4 في محادثة واحدة (قرار أسامة 13 ديسمبر): l20–l21 (c7) وl23–l25 (c8)، ومعها اختصار ملخص l22 ومراجعته (ص169–173)."
+   "note": "نُشرت مع الرابعة (e2a4433، 14 ديسمبر): القصاصات 104 موضعاً وثبت خطآن، والمراجعون الستة 34 بنداً أُصلحت كلها، وجيمني 90 بنداً: 31 سبق إصلاحه، و42 أُصلح، و17 رُدّ."
   },
   {
    "n": 4,
    "kind": "content",
    "range": "26-30",
-   "state": "planned",
+   "state": "published",
    "usage": {
     "before": null,
     "after": null
@@ -219,9 +223,14 @@
     {
      "state": "planned",
      "date": "2026-12-13"
+    },
+    {
+     "state": "published",
+     "date": "2026-12-14"
     }
    ],
-   "file": "c9"
+   "file": "c9",
+   "note": "نُشرت مع الثالثة (e2a4433)."
   }
  ]
 }
