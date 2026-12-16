@@ -87,6 +87,11 @@ a{color:inherit}
 .chip.ok{border-color:var(--ok);color:var(--ok)}
 .chip.exp{border-color:var(--imp);background:var(--imp);color:var(--surface);font-weight:700}
 .chip.exp.lv2{background:transparent;color:var(--imp)}
+/* وسم «خارج تحديد الملخص» (outSum في config.js): المرجّح رمادي ممتلئ، وغير المؤكد بإطار متقطع */
+.chip.out{border-color:var(--ink-2);background:var(--ink-2);color:var(--surface);font-weight:700}
+.chip.out.maybe{border-style:dashed;background:transparent;color:var(--ink-2)}
+.chip.out.sm{padding:0 8px;font-size:.68rem;line-height:1.8;vertical-align:1px;margin-inline-start:6px}
+.out-leg{margin:8px 0 0;font-size:.78rem;color:var(--ink-2);line-height:1.8}
 .imp-b{border-inline-start:3px solid var(--imp);padding-inline-start:11px}
 .imp-b.lv2{border-inline-start-style:dashed}
 .quote.imp-b{padding-inline-start:14px}

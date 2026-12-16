@@ -13,7 +13,8 @@
    طريقة «اطّلاع» في التعريفات: viewHTML، viewCard، viewBar، viewStep، viewEndHTML، setDv.
    مهمة دفتر الأخطاء: nbState، reportNb (إلى الجدول بـ extra)، nbRow. اختيار الدروس المتعدد: lesPicker، loadPick، selLabel.
    الخرائط: openMap، drawEdges، mapFit. الإعدادات: openSettings. التنقل: parseHash، route.
-   الوسم (data/imp.js): buildImp، expChip، lesChip، impAttr. خانة المهم: impHTML، impGroupHTML، impStart، impContinue، impNext، impCardsHTML، icStep، impRevHTML، irStep. */
+   الوسم (data/imp.js): buildImp، expChip، lesChip، impAttr. خانة المهم: impHTML، impGroupHTML، impStart، impContinue، impNext، impCardsHTML، icStep، impRevHTML، irStep.
+   وسم «خارج تحديد الملخص» (outSum في config.js): OUTS، outChip، outLeg. */
 (function () {
 'use strict';
 var CFG = window.LAW136_CONFIG || {};
@@ -34,6 +35,11 @@ function pg(p) { return p ? '<span class="chip pg">ص ' + esc(p) + '</span>' : '
 var IMPW = { 1: 'الأهم', 2: 'مهم' };
 function expChip(x) { return x && x.imp ? '<span class="chip exp' + (x.imp === 2 ? ' lv2' : '') + '">' + IMPW[x.imp] + '</span>' : ''; }
 function lesChip(l) { return l && l.imp ? '<span class="chip exp' + (l.imp === 2 ? ' lv2' : '') + '">' + IMPW[l.imp] + (l.imp === 1 ? ' · ' + l.rank : '') + '</span>' : ''; }
+/* وسم «خارج تحديد الملخص» من outSum في config.js: تنبيه وحده، فلا يُخفي شيئاً ولا يمسّ الخطة ولا التقدم.
+   sure: الأرجح حذفه، وmaybe: لا يُجزم بحذفه (إطار متقطع). و sm للصغير في سطور المهام. */
+var OUTS = (function () { var m = {}, o = CFG.outSum || {}; ['sure', 'maybe'].forEach(function (k) { var g = o[k]; if (g) arr(g.lessons).forEach(function (id) { m[id] = { k: k, label: g.label }; }); }); return m; })();
+function outChip(l, sm) { var o = l && OUTS[l.id]; return o ? '<span class="chip out' + (o.k === 'maybe' ? ' maybe' : '') + (sm ? ' sm' : '') + '">' + esc(o.label) + '</span>' : ''; }
+function outLeg(l) { var o = l && OUTS[l.id]; return o ? '<p class="out-leg">' + (o.k === 'maybe' ? 'غاب هذا الدرس عن ملخص زميلة من شعبة أخرى للنهائي، لكنه كان في نصفيّك، فلا يُترك قبل التأكد.' : 'غاب هذا الدرس عن ملخص زميلة من شعبة أخرى للنهائي، والأرجح أنه خارج التحديد.') + '</p>' : ''; }
 /* كتلة الملخص الموسومة يميزها خط جانبي، فلا تتكرر الشارة في كل فقرة */
 function impAttr(b, base) { var c = (base || '') + (b && b.imp ? ' imp-b' + (b.imp === 2 ? ' lv2' : '') : ''); return c ? ' class="' + c.trim() + '"' : ''; }
 function arr(x) { return Array.isArray(x) ? x : []; }
@@ -615,7 +621,7 @@ function taskRow(k, canTick) {
     : '<span class="tick later" aria-hidden="true">' + (done ? TICK : '') + '</span>';
   return '<li class="task kind-' + esc(k.kind) + (done ? ' is-done' : '') + '">' + tick +
     '<a class="t-main" href="' + taskHref(k) + '"><span><span class="t-title">' + esc(taskTitle(k)) + '</span>' +
-    '<span class="t-meta">' + esc(taskMeta(k)) + (l && k.kind === 'learn' ? flagHTML(l) : '') + '</span></span>' + GO + '</a></li>';
+    '<span class="t-meta">' + esc(taskMeta(k)) + (l && k.kind === 'learn' ? flagHTML(l) : '') + outChip(l, 1) + '</span></span>' + GO + '</a></li>';
 }
 function lesStatus(l) {
   var n = passes(l.id).length;
@@ -629,7 +635,7 @@ function lessonsBlock() {
     h += '<p class="eyebrow">' + esc(chLabel(c)) + ' · ص ' + esc(c.pages) + '</p><ol class="les-list">' + c.les.map(function (l) {
       var st = lesStatus(l);
       return '<li><a class="les-row" href="#l-' + l.n + '"><span class="les-no">' + l.no + '</span><span class="les-tx"><b>' + esc(l.title) + '</b><span>ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + '</span></span>' +
-        '<span class="les-st">' + lesChip(l) + '<span class="pill ' + st[0] + '">' + st[1] + '</span>' + (exitFlag(l) ? '<span class="flag">ينقصه تسميع الخروج</span>' : '') + '</span></a></li>';
+        '<span class="les-st">' + lesChip(l) + outChip(l) + '<span class="pill ' + st[0] + '">' + st[1] + '</span>' + (exitFlag(l) ? '<span class="flag">ينقصه تسميع الخروج</span>' : '') + '</span></a></li>';
     }).join('') + '</ol>';
   });
   return h;
@@ -717,7 +723,7 @@ function lessonHTML(n) {
   var i = LES.indexOf(l), prev = LES[i - 1], next = LES[i + 1], tbs = lesTables(l);
   var h = '<div class="block-head"><button type="button" class="link" data-go="#sum">الملخصات</button><span class="chip">الدرس ' + l.no + ' من ' + LES.length + '</span></div>' +
     '<section class="les-head"><p class="eyebrow">' + esc(chLabel(l.ch)) + ' · ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + '</p><h2>' + esc(l.title) + '</h2>' +
-    (l.imp ? '<div class="chips">' + lesChip(l) + '<span class="imp-leg">الخط الجانبي يعلّم الفقرات الموسومة</span></div>' : '') +
+    (l.imp || OUTS[l.id] ? '<div class="chips">' + lesChip(l) + outChip(l) + (l.imp ? '<span class="imp-leg">الخط الجانبي يعلّم الفقرات الموسومة</span>' : '') + '</div>' : '') + outLeg(l) +
     (exitFlag(l) ? '<p class="p0"><span class="flag solo">ينقصه تسميع الخروج</span></p>' : '') +
     (todayTask(l.id) && todayTask(l.id).kind === 'recall' ? '<p class="fin-msg">مهمتك اليوم في هذا الدرس تسميع بلا كتاب. <a href="#r-' + l.n + '">ابدأ التسميع</a></p>' : '') +
     '<div class="les-quick">' + (l.cards.length ? '<button type="button" class="btn ghost sm" data-act="deck-lesson" data-n="' + l.n + '">بطاقاته (' + l.cards.length + ')</button>' : '') +
@@ -741,7 +747,7 @@ function sumHTML() {
     '<div class="les-quick">' + (hasMap(c) ? '<button type="button" class="btn ghost sm" data-act="map" data-ch="' + c.id + '">الخريطة الذهنية</button>' : '') +
     (c.qs.length ? '<button type="button" class="btn ghost sm" data-act="go-bank" data-ch="' + c.id + '">اختبر نفسك في الفصل</button>' : '') + '</div></section>';
   c.les.forEach(function (l) {
-    h += '<div class="ch-head" id="les-' + l.n + '"><p class="eyebrow">الدرس ' + l.no + ' · ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + ' ' + lesChip(l) + '</p>' +
+    h += '<div class="ch-head" id="les-' + l.n + '"><p class="eyebrow">الدرس ' + l.no + ' · ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + ' ' + lesChip(l) + outChip(l) + '</p>' +
       '<div class="block-head"><h3>' + esc(l.title) + flagHTML(l) + '</h3><a class="link" href="#l-' + l.n + '">صفحة الدرس</a></div></div>' +
       (l.pending ? '<p class="muted small">' + PENDING_NOTE + '</p>' : summaryHTML(l));
   });
@@ -923,7 +929,7 @@ function lesPicker(sel, act, cnt, word) {
     h += '<div class="les-pick"><div class="les-pick-h"><b>' + esc(chLabel(c)) + '</b><button type="button" class="link" data-act="' + act + '-ch" data-ch="' + c.id + '">' + (all ? 'ألغِ الفصل' : 'الفصل كله') + '</button></div>' +
       '<div class="pick soft" role="group" aria-label="' + esc(c.title) + '">' + c.les.map(function (l) {
         var n = cnt(l);
-        return '<button type="button" data-act="' + act + '-les" data-l="' + l.id + '" aria-pressed="' + !!sel[l.id] + '"' + (n ? '' : ' disabled') + '><span class="pk-box" aria-hidden="true">' + TICK + '</span><span>' + esc(l.title) + '<small>الدرس ' + l.no + ' · ص ' + esc(l.pages) + ' · ' + countWord(n, word) + (l.imp ? ' · ' + IMPW[l.imp] : '') + '</small></span></button>';
+        return '<button type="button" data-act="' + act + '-les" data-l="' + l.id + '" aria-pressed="' + !!sel[l.id] + '"' + (n ? '' : ' disabled') + '><span class="pk-box" aria-hidden="true">' + TICK + '</span><span>' + esc(l.title) + '<small>الدرس ' + l.no + ' · ص ' + esc(l.pages) + ' · ' + countWord(n, word) + (l.imp ? ' · ' + IMPW[l.imp] : '') + (OUTS[l.id] ? ' · ' + esc(OUTS[l.id].label) : '') + '</small></span></button>';
       }).join('') + '</div></div>';
   });
   return h;
