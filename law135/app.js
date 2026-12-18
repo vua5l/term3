@@ -833,6 +833,26 @@ function summaryHTML(l) {
     return '<article class="art">' + (g.h ? '<h4>' + esc(g.h) + '</h4>' : '') + inner + '</article>';
   }).join('');
 }
+/* «الزبدة» (data/brief.js، منذ 18 ديسمبر 2026): مختصر يظهر بدل الملخص الكامل في صفحة الدرس وفي الملخصات، والكامل باقٍ
+   مطوياً تحت «الملخص الكامل». و{ref: '<اسم>'} كتلة الملخص الكامل التي اسمها (label) كذلك، فالتعريف الحرفي يؤخذ منه كما هو
+   ولا يُعاد كتابته، ولا يتأثر بما يُخفى قبله في out.js أو يُعاد. وإن لم توجد الكتلة عاد الدرس إلى ملخصه الكامل وحده */
+var BRIEF = window.LAW135_BRIEF && typeof window.LAW135_BRIEF === 'object' ? window.LAW135_BRIEF : {};
+function briefOf(l) {
+  var b = BRIEF[l.id], miss = false; if (!Array.isArray(b) || !b.length) return null;
+  b = b.map(function (x) {
+    if (!x || x.ref == null) return x;
+    var r = typeof x.ref === 'number' ? l.summary[x.ref] : l.summary.filter(function (s) { return s && s.label === x.ref; })[0];
+    if (!r) miss = true; return r;
+  });
+  if (miss) { try { console.warn('law135 brief: كتلة مشار إليها غير موجودة في ' + l.id + '، فعُرض الملخص الكامل'); } catch (e) {} return null; }
+  b = b.filter(function (x) { return x && x.t; });
+  return b.length ? b : null;
+}
+function lesSumHTML(l) {
+  var full = summaryHTML(l), b = full && briefOf(l); if (!b) return full;
+  return '<p class="brief-cap"><span class="chip brief-chip">الزبدة</span><span>مختصر الدرس، والملخص الكامل تحته</span></p>' + summaryHTML({ summary: b }) +
+    '<details class="full-sum"><summary>الملخص الكامل</summary><div class="full-in">' + full + '</div></details>';
+}
 /* الصفحات: "33" أو "35–36" أو "42، 50–54" */
 function ranges(p) {
   var out = [];
@@ -877,7 +897,7 @@ function lessonHTML(n) {
       (l.objective.length ? '<button type="button" class="btn ghost sm" data-act="goto-exit">تسميع الخروج</button>' : '') +
       (hasMap(l.ch) ? '<button type="button" class="btn ghost sm" data-act="map" data-ch="' + l.ch.id + '">خريطة الفصل</button>' : '') +
       (l.essay.length ? '<button type="button" class="btn ghost sm es-mark" data-act="es-mark" data-n="' + l.n + '" aria-pressed="' + !!(S.es[l.id] && S.es[l.id].v) + '">' + (S.es[l.id] && S.es[l.id].v ? 'اختُبرت في مقاليه ✓' : 'اختُبرت في مقاليه؟') + '</button>' : '') + '</div></section>';
-  h += l.pending ? '<div class="empty">مادة هذا الدرس قيد البناء، وتُنشر قبل يومه في الجدول.</div>' : (summaryHTML(l) || '<div class="empty">لم يصل ملخص هذا الدرس بعد.</div>');
+  h += l.pending ? '<div class="empty">مادة هذا الدرس قيد البناء، وتُنشر قبل يومه في الجدول.</div>' : (lesSumHTML(l) ||'<div class="empty">لم يصل ملخص هذا الدرس بعد.</div>');
   if (tbs.length) h += '<p class="sec-title">جداول المقارنة</p>' + tbs.map(cmpHTML).join('');
   h += '<div id="exit-box">' + exitCard(l) + '</div>';
   h += '<div class="row">' + (prev ? '<a class="btn ghost" href="#l-' + prev.n + '">الدرس السابق</a>' : '') + (next ? '<a class="btn ghost" href="#l-' + next.n + '">الدرس التالي</a>' : '') + '</div>';
@@ -895,7 +915,7 @@ function sumHTML() {
     (c.qs.length ? '<button type="button" class="btn ghost sm" data-act="go-bank" data-ch="' + c.id + '">اختبر نفسك في الفصل</button>' : '') + '</div></section>';
   c.les.forEach(function (l) {
     h += '<div class="ch-head" id="les-' + l.n + '"><p class="eyebrow">الدرس ' + l.no + ' · ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + ' ' + lesChip(l) + '</p>' +
-      '<div class="block-head"><h3>' + esc(l.title) + flagHTML(l) + '</h3><a class="link" href="#l-' + l.n + '">صفحة الدرس</a></div></div>' + summaryHTML(l);
+      '<div class="block-head"><h3>' + esc(l.title) + flagHTML(l) + '</h3><a class="link" href="#l-' + l.n + '">صفحة الدرس</a></div></div>' + lesSumHTML(l);
   });
   if (c.tables.length) h += '<p class="sec-title">جداول المقارنة</p>' + c.tables.map(cmpHTML).join('');
   if (nx) h += '<button type="button" class="btn ghost wide" data-act="sum-ch" data-ch="' + nx.id + '">' + esc(nx.title) + ': ' + esc(nx.name) + '</button>';
