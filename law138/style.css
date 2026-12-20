@@ -946,6 +946,10 @@ button:active{transform:scale(.97)}
 .jb-note p{margin:0;font-size:15.5px;line-height:1.85}
 .jb-note .dr-h,.jq .dr-h{margin:0}
 .jb-note .chip,.jq .chip{background:var(--hero);color:var(--hero-ink);border-color:transparent;font-weight:600}
+.kb-note{background:var(--soft);border:1px solid var(--line);border-inline-start:4px solid var(--tint-ink);border-radius:var(--r2);padding:12px 14px;display:grid;gap:6px}
+.kb-note p{margin:0;font-size:15.5px;line-height:1.85}
+.kb-note .dr-h{margin:0}
+.kb-note .dr-h .chip:not(.pg){background:var(--tint);color:var(--tint-ink);border-color:transparent;font-weight:600}
 .jq{display:grid;gap:10px}
 .jq-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:jq}
 .jq-list li{counter-increment:jq;background:var(--soft);border-radius:var(--r2);padding:12px 14px;display:grid;gap:4px}

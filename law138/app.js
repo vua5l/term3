@@ -830,6 +830,9 @@ function blockHTML(b) {
   /* «الزبدة» وحدها (data/brief.js): jb ما زاده الجبرتي على الكتاب أو خالفه فيه، وjq أسئلته المتوقعة بأجوبة قصيرة */
   if (b.t === 'jb') return '<div class="jb-note"><p class="dr-h"><span class="chip">من الجبرتي</span></p>' + (b.x ? '<p>' + md(b.x) + '</p>' : '') +
     (arr(b.items).length ? '<ul class="points">' + arr(b.items).map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  /* kb: نقطة من صلب الكتاب ليست في ملفات الجبرتي، أظهرها الطالب في الزبدة (20 ديسمبر 2026) */
+  if (b.t === 'kb') return '<div class="kb-note"><p class="dr-h"><span class="chip">من الكتاب، لا من ملفات الجبرتي</span>' + pg(b.pg) + '</p>' + (b.x ? '<p>' + md(b.x) + '</p>' : '') +
+    (arr(b.items).length ? '<ul class="points">' + arr(b.items).map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
   if (b.t === 'jq') return '<div class="jq"><p class="dr-h"><span class="chip">أسئلة الجبرتي المتوقعة</span></p><ol class="jq-list">' +
     arr(b.items).map(function (x) { return '<li><p class="jq-q">' + md(x.q) + '</p><p class="jq-a">' + md(x.a) + '</p></li>'; }).join('') + '</ol></div>';
   if (b.t === 'h') return '';
