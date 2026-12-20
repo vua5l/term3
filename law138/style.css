@@ -933,3 +933,22 @@ button:active{transform:scale(.97)}
 .intro .intro-tag{font-size:12px;font-weight:700;opacity:.85}
 .intro p{margin:0;line-height:1.75}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* --- «الزبدة» (data/brief.js، 20 ديسمبر 2026): مختصر الدرس بما في ملفات الجبرتي أولاً، والملخص الكامل مطوي تحت زر --- */
+.brief-cap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--sec)}
+.brief-chip{background:var(--tint);color:var(--tint-ink);border-color:transparent;font-weight:700}
+.full-sum > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;padding:14px 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.full-sum > summary::-webkit-details-marker{display:none}
+.full-sum > summary::after{content:"▾";font-size:13px;color:var(--sec)}
+.full-sum[open] > summary::after{content:"▴"}
+.full-in{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.jb-note{background:var(--soft);border:1.5px dashed var(--mark);border-radius:var(--r2);padding:12px 14px;display:grid;gap:6px}
+.jb-note p{margin:0;font-size:15.5px;line-height:1.85}
+.jb-note .dr-h,.jq .dr-h{margin:0}
+.jb-note .chip,.jq .chip{background:var(--hero);color:var(--hero-ink);border-color:transparent;font-weight:600}
+.jq{display:grid;gap:10px}
+.jq-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:jq}
+.jq-list li{counter-increment:jq;background:var(--soft);border-radius:var(--r2);padding:12px 14px;display:grid;gap:4px}
+.jq-q{margin:0;font-weight:700;font-size:15.5px;line-height:1.75}
+.jq-q::before{content:counter(jq) ". ";color:var(--mark)}
+.jq-a{margin:0;font-size:15.5px;line-height:1.85}
