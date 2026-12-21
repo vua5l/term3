@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* يولّد lessons.json لموقع law136 من ملفات الفصول بترتيب config.js.
+   ولا يكتب دروس مجموعات outSum التي فيها skip: true (التاريخي وما غاب عن الملخصات)، ويأخذ دقائق الزبدة من data/brief.js إن حمّله index.html.
    الاستعمال: node make-lessons.js <مجلد الموقع> [--check]
    --check: يقارن بالملف الحالي ولا يكتب. */
 'use strict';
@@ -22,6 +23,10 @@ for (const id of cfg.chapters) {
   if (html.indexOf('src="data/' + id + '.js"') < 0) { console.error('index.html does not load data/' + id + '.js'); process.exit(1); }
   vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
 }
+if (html.indexOf('src="data/brief.js"') >= 0) vm.runInContext(fs.readFileSync(path.join(dir, 'data', 'brief.js'), 'utf8'), ctx);
+const min = (ctx.window.LAW136_BRIEF_META || {}).min || {};
+const skip = new Set();
+Object.values(cfg.outSum || {}).forEach((g) => { if (g && g.skip) g.lessons.forEach((id) => skip.add(id)); });
 const byId = {};
 ctx.window.LAW136.chapters.forEach((c) => { byId[c.id] = c; });
 const seen = new Set();
@@ -31,7 +36,9 @@ cfg.chapters.forEach((cid) => {
     if (seen.has(l.id)) { console.error('duplicate lesson id ' + l.id); process.exit(1); }
     seen.add(l.id);
     if (!Number.isInteger(l.minutes) || l.minutes < 1) { console.error('lesson ' + l.id + ' has no valid minutes'); process.exit(1); }
-    rows.push({ id: l.id, title: l.title, minutes: l.minutes, pages: l.pages, link: '#l-' + l.id.slice(1) });
+    if (skip.has(l.id)) return;
+    const m = min[l.id] > 0 ? min[l.id] : l.minutes;
+    rows.push({ id: l.id, title: l.title, minutes: m, pages: l.pages, link: '#l-' + l.id.slice(1) });
   });
 });
 const out = '{\n  "v": 1,\n  "code": ' + JSON.stringify(cfg.code) + ',\n  "name": ' + JSON.stringify(cfg.name) + ',\n  "lessons": [\n' +
