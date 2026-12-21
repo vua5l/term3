@@ -45,7 +45,7 @@ for (const id of Object.keys(L)) {
   });
   const shown = (l.objective || []).filter((q) => !LESS.includes(q.id)).length;
   if (!skip.has(id) && (l.objective || []).length && shown < 6) warn.push(id + ': بقي له ' + shown + ' أسئلة ظاهرة');
-  mins[id] = Math.max(1, Math.round(chars / 420 + shown * 0.3));
+  mins[id] = Math.max(3, Math.round(chars / 420 + shown * 0.3));
   if (!skip.has(id)) total += mins[id];
 }
 LESS.forEach((q, i) => { if (!Q[q]) errs.push('LESS: سؤال غير موجود ' + q); if (LESS.indexOf(q) !== i) errs.push('LESS: مكرر ' + q); });

@@ -198,8 +198,10 @@ var IMP = [], IMPN = [], TBID = {};
   if (IMPN.length) IMP.push({ idx: 0, lv: 1, no: 0, note: true, les: [], cards: [], obj: [], rev: IMPN.map(function (_, i) { return 'n' + i; }) });
   Object.keys(D.defs || {}).forEach(function (id) { if (DBY[id]) DBY[id].imp = +D.defs[id]; });
   var no = 0;
-  arr(D.groups).forEach(function (g) {
-    var ls = arr(g && g.les).map(function (id) { return LBY[id]; }).filter(Boolean), lv = +g.lv || 0; if (!ls.length) return;
+  /* ما دروسه كلها خارج المهام (التاريخي) ينزل إلى «باقي التحديد» وآخر الترتيب، فلا يُعد من المهم */
+  var off = function (g) { return arr(g && g.les).every(function (id) { return SKIP[id]; }); }, all = arr(D.groups);
+  all.filter(function (g) { return !off(g); }).concat(all.filter(off)).forEach(function (g) {
+    var ls = arr(g && g.les).map(function (id) { return LBY[id]; }).filter(Boolean), lv = off(g) ? 0 : +g.lv || 0; if (!ls.length) return;
     var night = arr(g.n).filter(function (k) { var m = String(k).split(':'); return CH[m[0]] && CH[m[0]].night[+m[1]]; });
     var x = { idx: IMP.length, lv: lv, no: lv ? ++no : 0, les: ls, cards: arr(g.c).filter(cardId), obj: arr(g.o).filter(function (id) { return Q[id] && !LESS[id]; }),
       rev: arr(g.t).filter(function (id) { return TBID[id]; }).concat(night) };
@@ -255,6 +257,7 @@ function markLearned(id) { S.learn[id] = { v: 1, t: now() }; ST.save(); if (!pas
 function unmarkLearned(id) { S.learn[id] = { v: 0, t: now() }; ST.save(); if (passedToday(id)) schUndo(id); }
 function calibFactor() { var c = INFO && INFO.all && INFO.all.calib && INFO.all.calib[CODE]; return c && +c.factor > 0 ? +c.factor : 1; }
 function lesMin(l) { return Math.max(1, Math.round((+l.minutes || 1) * calibFactor())); }
+function lesMinTx(l) { return SKIP[l.id] ? '' : ' · ' + minutesText(lesMin(l)); }   /* لا مدة لما هو خارج المهام */
 function taskMin(k) { return +k.minutes > 0 ? +k.minutes : Math.round((+k.units || 0) * 25); }
 function todayTask(lid) { var t = realTasks(INFO && INFO.today), i; for (i = 0; i < t.length; i++) if (t[i].lesson === lid) return t[i]; return null; }
 function busy() { return (screen === 'quiz' && quiz && quiz.i < quiz.ids.length) || (screen === 'deck' && DECK && DECK.i < DECK.ids.length) || (screen === 'cells' && CQ && CQ.i < CQ.ids.length) || (screen === 'defs' && DQ && DQ.i < DQ.ids.length) || (screen === 'impc' && IC && IC.i < IC.ids.length) || (screen === 'impr' && IR && IR.i < IR.seq.length); }
@@ -591,7 +594,7 @@ function sideHTML() {
 }
 function homeHTML() {
   var mk = mistakes().length;
-  return heroHTML() + impHomeHTML() + levelsHTML() + todayBlock() + sideHTML() +
+  return heroHTML() + todayBlock() + impHomeHTML() + levelsHTML() + sideHTML() +
     '<section class="block"><div class="row">' +
       '<button type="button" class="btn" data-go="#quiz">اختبر نفسك من البنك</button>' +
       '<button type="button" class="btn ghost" data-go="#nb">دفتر الأخطاء (' + mk + ')</button>' +
@@ -688,7 +691,7 @@ function lessonsBlock() {
     if (fr !== part) { h += '<p class="sec-title">' + (fr ? 'الجديد عليك' : arr(CFG.fresh).length ? 'ما سبق أن درسته' : 'الدروس') + '</p>'; part = fr; }
     h += '<p class="eyebrow">' + esc(chLabel(c)) + ' · ص ' + esc(c.pages) + '</p><ol class="les-list">' + c.les.map(function (l) {
       var st = lesStatus(l);
-      return '<li><a class="les-row" href="#l-' + l.n + '"><span class="les-no">' + l.no + '</span><span class="les-tx"><b>' + esc(l.title) + '</b><span>ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + '</span></span>' +
+      return '<li><a class="les-row" href="#l-' + l.n + '"><span class="les-no">' + l.no + '</span><span class="les-tx"><b>' + esc(l.title) + '</b><span>ص ' + esc(l.pages) + esc(lesMinTx(l)) + '</span></span>' +
         '<span class="les-st">' + lesChip(l) + outChip(l) + '<span class="pill ' + st[0] + '">' + st[1] + '</span>' + (exitFlag(l) ? '<span class="flag">ينقصه تسميع الخروج</span>' : '') + '</span></a></li>';
     }).join('') + '</ol>';
   });
@@ -771,7 +774,7 @@ function zbHTML(l, b) {
 function foldHTML(title, inner) { return inner ? '<details class="fold"><summary>' + esc(title) + '</summary><div class="fold-in">' + inner + '</div></details>' : ''; }
 function lesSumHTML(l) {
   var full = summaryHTML(l), b = briefOf(l);
-  return b ? zbHTML(l, b) + foldHTML('الملخص الكامل', full) : full;
+  return b ? zbHTML(l, b) + foldHTML('الملخص الكامل', full && l.imp ? '<p class="imp-leg p0">الخط الجانبي يعلّم الفقرات الموسومة</p>' + full : full) : full;
 }
 /* الصفحات: "33" أو "35–36" أو "42، 50–54" */
 function ranges(p) {
@@ -799,7 +802,7 @@ function exitCard(l) {
   else h += '<p class="muted small p0">' + (nq < all ? 'أسئلة الدرس المهمة (' : 'أسئلة الدرس الموضوعية كلها (') + countWord(nq, W.q) + ') بلا كتاب، وتُحسب محاولة واحدة، والنجاح بـ' + PASS + '%. ويمكنك أن تأتي إليه متى شئت.' + (x && x.pct != null ? ' آخر محاولة: ' + x.pct + '%.' : '') + '</p>' +
     '<button type="button" class="btn wide" data-act="exit-quiz" data-n="' + l.n + '">ابدأ تسميع الخروج</button>';
   if (all && !exitRunning(l.id)) h += allqBtn(l.objective.filter(coreQ).length, all);
-  if (!isL && !all) return h + '</section>';
+  if (!isL && (!all || SKIP[l.id])) return h + '</section>';
   if (!isL) h += '<button type="button" class="link center" data-act="learn-skip" data-n="' + l.n + '">' + (passed ? 'سجّله متعلَّماً' : 'سجّله متعلَّماً دون تسميع الخروج') + '</button>';
   else {
     h += '<p class="muted small p0">' + (passedToday(l.id) ? 'سُجّل الدرس اليوم في الجدول، ويعود إليك للتسميع في يومين مختلفين.' : 'تعلّمت هذا الدرس، ويعود إليك الجدول به للتسميع.') +
@@ -812,16 +815,16 @@ function lessonHTML(n) {
   var l = lesByN(n); if (!l) return '<div class="empty">لا يوجد هذا الدرس.</div><button type="button" class="btn ghost" data-go="#plan">الخطة</button>';
   /* السابق والتالي بترتيب المذاكرة، ولا يمرّان بما هو خارج المهام إلا من درس مثله */
   var nav = SKIP[l.id] ? LES : CORE, i = nav.indexOf(l), prev = nav[i - 1], next = nav[i + 1], tbs = lesTables(l);
+  var br = briefOf(l);
   var h = '<div class="block-head"><button type="button" class="link" data-go="#sum">الملخصات</button><span class="chip">الدرس ' + l.no + ' من ' + LES.length + '</span></div>' +
-    '<section class="les-head"><p class="eyebrow">' + esc(chLabel(l.ch)) + ' · ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + '</p><h2>' + esc(l.title) + '</h2>' +
-    (l.imp || OUTS[l.id] ? '<div class="chips">' + lesChip(l) + outChip(l) + (l.imp ? '<span class="imp-leg">الخط الجانبي يعلّم الفقرات الموسومة</span>' : '') + '</div>' : '') + outLeg(l) +
+    '<section class="les-head"><p class="eyebrow">' + esc(chLabel(l.ch)) + ' · ص ' + esc(l.pages) + esc(lesMinTx(l)) + '</p><h2>' + esc(l.title) + '</h2>' +
+    (l.imp || OUTS[l.id] ? '<div class="chips">' + lesChip(l) + outChip(l) + (l.imp && !br ? '<span class="imp-leg">الخط الجانبي يعلّم الفقرات الموسومة</span>' : '') + '</div>' : '') + outLeg(l) +
     (exitFlag(l) ? '<p class="p0"><span class="flag solo">ينقصه تسميع الخروج</span></p>' : '') +
     (todayTask(l.id) && todayTask(l.id).kind === 'recall' ? '<p class="fin-msg">مهمتك اليوم في هذا الدرس تسميع بلا كتاب. <a href="#r-' + l.n + '">ابدأ التسميع</a></p>' : '') +
     '<div class="les-quick">' + (l.cards.length ? '<button type="button" class="btn ghost sm" data-act="deck-lesson" data-n="' + l.n + '">بطاقاته (' + l.cards.length + ')</button>' : '') +
       (qsOf(l).length ? '<button type="button" class="btn ghost sm" data-act="goto-exit">تسميع الخروج</button>' : '') +
       (hasMap(l.ch) ? '<button type="button" class="btn ghost sm" data-act="map" data-ch="' + l.ch.id + '">خريطة الفصل</button>' : '') + '</div></section>';
   /* الدرس المعلّق (pending): مخطط في الخطة يحجز الجدول وقته، ولم تُبنَ مادته بعد */
-  var br = briefOf(l);
   h += l.pending && !br ? '<div class="empty">' + PENDING_NOTE + '</div>' : (lesSumHTML(l) || '<div class="empty">لم يصل ملخص هذا الدرس بعد.</div>');
   if (tbs.length) h += br ? foldHTML('جداول المقارنة (' + tbs.length + ')', tbs.map(cmpHTML).join('')) : '<p class="sec-title">جداول المقارنة</p>' + tbs.map(cmpHTML).join('');
   if (!l.pending || (br && !SKIP[l.id])) h += '<div id="exit-box">' + exitCard(l) + '</div>';
@@ -839,7 +842,7 @@ function sumHTML() {
     '<div class="les-quick">' + (hasMap(c) ? '<button type="button" class="btn ghost sm" data-act="map" data-ch="' + c.id + '">الخريطة الذهنية</button>' : '') +
     (cqs(c).length ? '<button type="button" class="btn ghost sm" data-act="go-bank" data-ch="' + c.id + '">اختبر نفسك في الفصل</button>' : '') + '</div></section>';
   c.les.forEach(function (l) {
-    h += '<div class="ch-head" id="les-' + l.n + '"><p class="eyebrow">الدرس ' + l.no + ' · ص ' + esc(l.pages) + ' · ' + esc(minutesText(lesMin(l))) + ' ' + lesChip(l) + outChip(l) + '</p>' +
+    h += '<div class="ch-head" id="les-' + l.n + '"><p class="eyebrow">الدرس ' + l.no + ' · ص ' + esc(l.pages) + esc(lesMinTx(l)) + ' ' + lesChip(l) + outChip(l) + '</p>' +
       '<div class="block-head"><h3>' + esc(l.title) + flagHTML(l) + '</h3><a class="link" href="#l-' + l.n + '">صفحة الدرس</a></div></div>' +
       (l.pending && !briefOf(l) ? '<p class="muted small">' + PENDING_NOTE + '</p>' : lesSumHTML(l));
   });
@@ -1617,7 +1620,7 @@ function impHomeHTML() {
 function impRow(g) {
   var t = impTally(g), left = t.n - t.d;
   return '<li><a class="les-row" href="#imp-' + (g.idx + 1) + '"><span class="les-no">' + (g.note ? '!' : g.no || g.les[0].no) + '</span><span class="les-tx"><b>' + esc(impName(g)) + '</b><span>' + esc((g.note ? '' : impLesWord(g) + ' · ') + 'راجعت ' + t.d + ' من ' + t.n) + '</span></span>' +
-    '<span class="les-st"><span class="pill ' + (left ? (t.d ? 'mid' : 'none') : 'top') + '">' + (left ? impPct(t.d, t.n) + '%' : 'أتممتها') + '</span></span></a></li>';
+    '<span class="les-st">' + (g.les.length && SKIP[g.les[0].id] ? outChip(g.les[0]) : '') + '<span class="pill ' + (left ? (t.d ? 'mid' : 'none') : 'top') + '">' + (left ? impPct(t.d, t.n) + '%' : 'أتممتها') + '</span></span></a></li>';
 }
 function impSecHTML(lv, title, note) {
   var gs = IMP.filter(function (g) { return g.lv === lv; }); if (!gs.length) return '';
