@@ -16,7 +16,7 @@
    الوسم (data/imp.js): buildImp، expChip، lesChip، impAttr. خانة المهم: impHTML، impGroupHTML، impStart، impContinue، impNext، impCardsHTML، icStep، impRevHTML، irStep.
    وسوم الدروس (outSum في config.js)، ومنها «تاريخي» وما هو خارج المهام: OUTS، SKIP، outChip، outLeg.
    «الزبدة» (data/brief.js): BRIEF، briefOf، zbHTML، foldHTML، lesSumHTML. الأسئلة المهمة و«كل الأسئلة»: LESS، allQ، qsOf، cqs، allqBtn.
-   ترتيب مهام اليوم ومجموعاتها (الجديد أولاً): isFresh، taskGroups. */
+   ترتيب مهام اليوم وقائمة الدروس (مجموعات parts في config.js، وما أُنجز آخراً): PARTS، partOf، taskGroups، lessonsBlock. */
 (function () {
 'use strict';
 var CFG = window.LAW136_CONFIG || {};
@@ -607,31 +607,37 @@ function smallRow() {
   return '<li><button type="button" class="task kind-small" data-act="start-small"><span class="tick small-ic" aria-hidden="true">' + BOLT + '</span>' +
     '<span><span class="t-title">ابدأ صغيراً</span><span class="t-meta">عشر بطاقات من دروس اليوم، فالبداية أصعب ما في المذاكرة.</span></span></button></li>';
 }
-/* ترتيب مهام اليوم (21 ديسمبر 2026): الجديد على الطالب (fresh في config.js: فصول لم تدخل الفصليين) أولاً، ثم ما سبق أن درسه، ثم التسميع،
-   وكل مجموعة بترتيب الفصول في config.js. والمجموعة التالية مطوية حتى تنتهي التي قبلها أو يفتحها، ولا يغيّر ذلك مهام الجدول ولا دقائقه */
+/* ترتيب مهام اليوم (22 ديسمبر 2026): ما لم يُدرس وحده، في مجموعات parts من config.js بترتيبها (النصفي الأول، ثم الثاني، ثم الجديد)، ثم التسميع،
+   ثم ليلة الاختبار، وما أُنجز ينزل إلى «ما أنهيته اليوم» مطوياً آخر المهام. وكل مجموعة بترتيب الفصول في config.js، والمجموعة التالية مطوية
+   حتى تنتهي التي قبلها أو يفتحها، ولا يغيّر ذلك مهام الجدول ولا دقائقه */
 var grpOpen = {};
-function isFresh(l) { return !!l && arr(CFG.fresh).indexOf(l.ch.id) > -1; }
+var PARTS = arr(CFG.parts).filter(function (p) { return p && p.k && arr(p.ch).length; });
+function partOf(l) { return (l && PARTS.filter(function (p) { return p.ch.indexOf(l.ch.id) > -1; })[0]) || null; }
 function timeText(m) { return m >= 60 ? hoursText(m) : minutesText(m); }
 function sortTasks(ts) {
   var rank = { learn: 0, recall: 1, review: 2, eve: 3 };
   return ts.map(function (k, i) { var l = LBY[k.lesson]; return { k: k, r: rank[k.kind] == null ? 4 : rank[k.kind], n: l ? LES.indexOf(l) : 999, i: i }; })
     .sort(function (a, b) { return (a.r - b.r) || (a.n - b.n) || (a.i - b.i); }).map(function (x) { return x.k; });
 }
-function taskGroups(tasks, canTick, day) {
-  var ts = sortTasks(tasks), row = function (k) { return taskRow(k, canTick); }, list = function (a) { return '<ol class="tasks">' + a.map(row).join('') + '</ol>'; };
-  var A = [], B = [], R = [], O = [];
-  ts.forEach(function (k) { if (k.kind === 'learn') (isFresh(LBY[k.lesson]) ? A : B).push(k); else if (k.kind === 'recall') R.push(k); else O.push(k); });
-  if (ts.length <= 8) return list(ts);
-  var left = function (a) { return a.filter(function (k) { return !k.done; }); }, busyBefore = false;
-  var grp = function (a, key, title) {
-    if (!a.length) return '';
-    var id = day + '-' + key, lf = left(a), first = !busyBefore, open = grpOpen[id] == null ? first && lf.length > 0 : grpOpen[id];
-    if (lf.length) busyBefore = true;
-    var mins = lf.reduce(function (s, k) { return s + taskMin(k); }, 0);
-    return '<section class="grp"><button type="button" class="grp-h" data-act="grp" data-g="' + id + '" aria-expanded="' + open + '"><span><b>' + title + '</b><small>' +
-      (lf.length ? (lf.length < a.length ? 'بقي ' : '') + countWord(lf.length, W.les) + (mins ? ' · ' + timeText(mins) : '') : 'أتممتها') + '</small></span><i aria-hidden="true"></i></button>' + (open ? list(a) : '') + '</section>';
+function taskGroups(tasks, canTick, day, mid) {   /* mid: ما يقع بين المهام الباقية و«ما أنهيته اليوم» */
+  var ts = sortTasks(tasks), row = function (k) { return taskRow(k, canTick); }, list = function (a) { return a.length ? '<ol class="tasks">' + a.map(row).join('') + '</ol>' : ''; };
+  var isLes = function (k) { return k.kind === 'learn' || k.kind === 'recall'; };
+  var left = function (a) { return a.filter(function (k) { return !k.done; }); }, fin = ts.filter(function (k) { return k.done && isLes(k); }), first = true;
+  if (ts.length <= 8) return list(ts.filter(function (k) { return fin.indexOf(k) < 0; }).concat(fin)) + (mid || '');
+  var box = function (id, title, note, a, open) {
+    return '<section class="grp"><button type="button" class="grp-h" data-act="grp" data-g="' + id + '" aria-expanded="' + open + '"><span><b>' + esc(title) + '</b><small>' + note + '</small></span><i aria-hidden="true"></i></button>' + (open ? list(a) : '') + '</section>';
   };
-  return grp(A, 'new', 'الجديد عليك') + grp(B, 'old', 'ما سبق أن درسته') + grp(R, 'rec', 'تسميع ما تعلّمته') + (O.length ? list(O) : '');
+  var grp = function (key, title, test) {
+    var a = ts.filter(test), lf = left(a), id = day + '-' + key; if (!lf.length) return '';
+    var open = grpOpen[id] == null ? first : grpOpen[id], mins = lf.reduce(function (s, k) { return s + taskMin(k); }, 0);
+    first = false;
+    return box(id, title, (lf.length < a.length ? 'بقي ' : '') + countWord(lf.length, W.les) + (mins ? ' · ' + timeText(mins) : ''), lf, open);
+  };
+  return PARTS.map(function (p) { return grp(p.k, p.t, function (k) { return k.kind === 'learn' && partOf(LBY[k.lesson]) === p; }); }).join('') +
+    grp('etc', PARTS.length ? 'بقية الدروس' : 'الدروس', function (k) { return k.kind === 'learn' && !partOf(LBY[k.lesson]); }) +
+    grp('rec', 'تسميع ما تعلّمته', function (k) { return k.kind === 'recall'; }) +
+    list(ts.filter(function (k) { return !isLes(k); })) + (mid || '') +
+    (fin.length ? box(day + '-fin', 'ما أنهيته اليوم', countWord(fin.length, W.les), fin, grpOpen[day + '-fin'] === true) : '');
 }
 function todayBlock() {
   if (!INFO) {
@@ -647,7 +653,7 @@ function todayBlock() {
     return '<section class="block" aria-labelledby="td-h">' + head + '<div class="empty">' + esc(msg) + '</div><ol class="tasks">' + smallRow() + nbRow() + '</ol>' +
       '<button type="button" class="link center" data-go="#plan">الخطة كاملة</button></section>';
   }
-  return '<section class="block" aria-labelledby="td-h">' + head + taskGroups(tasks, true, 'today') + '<ol class="tasks">' + smallRow() + nbRow() + '</ol>' +
+  return '<section class="block" aria-labelledby="td-h">' + head + taskGroups(tasks, true, 'today', '<ol class="tasks">' + smallRow() + nbRow() + '</ol>') +
     '<button type="button" class="link center" data-go="#plan">الخطة كاملة</button></section>';
 }
 var KIND = { learn: 'تعلّم', recall: 'تسميع', review: 'مراجعة شاملة', eve: 'ليلة الاختبار' };
@@ -683,19 +689,25 @@ function lesStatus(l) {
   if (n >= 3) return ['top', 'أتممته']; if (n === 2) return ['mid', 'سمّعته مرة'];
   if (learned(l.id)) return ['mid', 'تعلّمته']; return ['none', 'لم يبدأ'];
 }
+/* قائمة الدروس كلها: ما لم يُدرس أولاً بمجموعات parts، ثم ما دُرس، ثم ما هو خارج المهام (SKIP) */
 function lessonsBlock() {
-  var h = '', part = null;
-  CHS.forEach(function (c) {
-    if (!c.les.length) return;
-    var fr = isFresh(c.les[0]);
-    if (fr !== part) { h += '<p class="sec-title">' + (fr ? 'الجديد عليك' : arr(CFG.fresh).length ? 'ما سبق أن درسته' : 'الدروس') + '</p>'; part = fr; }
-    h += '<p class="eyebrow">' + esc(chLabel(c)) + ' · ص ' + esc(c.pages) + '</p><ol class="les-list">' + c.les.map(function (l) {
-      var st = lesStatus(l);
-      return '<li><a class="les-row" href="#l-' + l.n + '"><span class="les-no">' + l.no + '</span><span class="les-tx"><b>' + esc(l.title) + '</b><span>ص ' + esc(l.pages) + esc(lesMinTx(l)) + '</span></span>' +
-        '<span class="les-st">' + lesChip(l) + outChip(l) + '<span class="pill ' + st[0] + '">' + st[1] + '</span>' + (exitFlag(l) ? '<span class="flag">ينقصه تسميع الخروج</span>' : '') + '</span></a></li>';
-    }).join('') + '</ol>';
-  });
-  return h;
+  var row = function (l) {
+    var st = lesStatus(l);
+    return '<li><a class="les-row" href="#l-' + l.n + '"><span class="les-no">' + l.no + '</span><span class="les-tx"><b>' + esc(l.title) + '</b><span>ص ' + esc(l.pages) + esc(lesMinTx(l)) + '</span></span>' +
+      '<span class="les-st">' + lesChip(l) + outChip(l) + '<span class="pill ' + st[0] + '">' + st[1] + '</span>' + (exitFlag(l) ? '<span class="flag">ينقصه تسميع الخروج</span>' : '') + '</span></a></li>';
+  };
+  var sec = function (title, test) {
+    var n = 0, inner = CHS.map(function (c) {
+      var ls = c.les.filter(test); n += ls.length;
+      return ls.length ? '<p class="eyebrow">' + esc(chLabel(c)) + ' · ص ' + esc(c.pages) + '</p><ol class="les-list">' + ls.map(row).join('') + '</ol>' : '';
+    }).join('');
+    return n ? '<p class="sec-title">' + esc(title) + ' · ' + countWord(n, W.les) + '</p>' + inner : '';
+  };
+  var todo = function (l) { return !SKIP[l.id] && !learned(l.id); };
+  return PARTS.map(function (p) { return sec('بقي من ' + p.t, function (l) { return todo(l) && partOf(l) === p; }); }).join('') +
+    sec(PARTS.length ? 'بقية ما لم تدرسه' : 'ما لم تدرسه', function (l) { return todo(l) && !partOf(l); }) +
+    sec('ما درسته', function (l) { return !SKIP[l.id] && learned(l.id); }) +
+    sec('خارج مهامك', function (l) { return !!SKIP[l.id]; });
 }
 
 /* الخطة: أيام هذه المادة في الجدول */
